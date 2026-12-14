@@ -15,7 +15,7 @@ const experienceItems: ExperienceItem[] = [
     company: "Siemens",
     role: "Technical Intern",
     location: "Pune, Maharashtra",
-    period: "May 2026-Present",
+    period: "May 2026 – Aug 2026",
     logo: "/photo/experience/siemens-logo.svg",
     logoAlt: "Siemens logo",
     highlights: [

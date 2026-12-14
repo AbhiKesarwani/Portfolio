@@ -38,8 +38,8 @@ export function AboutSection() {
             <li>
               <BriefcaseBusiness size={16} aria-hidden="true" />
               <span>
-                <strong>Current Role</strong>
-                <em>Technical Intern — Siemens</em>
+                <strong>Previous Role</strong>
+                <em>Former Technical Intern — Siemens</em>
               </span>
             </li>
           </ul>
