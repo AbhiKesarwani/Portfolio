@@ -7,6 +7,7 @@ import { ContactDock } from "./ContactDock";
 import { GlobalBackground } from "./GlobalBackground";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 import { useCursorGlow } from "../../hooks/useCursorGlow";
+import { useScrollToHash } from "../../hooks/useScrollToHash";
 
 function getCurrentHash() {
   return navItems.some((item) => item.href === window.location.hash) ? window.location.hash : "#home";
@@ -19,6 +20,7 @@ export function AppShell() {
 
   useScrollReveal();
   useCursorGlow();
+  useScrollToHash();
 
   useEffect(() => {
     setActiveHref(getCurrentHash());
