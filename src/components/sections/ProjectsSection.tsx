@@ -17,22 +17,6 @@ type ProjectCard = {
 
 const projects: ProjectCard[] = [
   {
-    title: "AI-Powered Code Review",
-    description:
-      "AI-powered GitHub code review platform that analyzes pull requests using parallel AI agents for security, code quality, maintainability, and architectural issues, then delivers actionable findings with compliance-aware insights.",
-    technologies: ["Python", "AI", "LangGraph", "GitHub App", "AWS", "Docker", "Kubernetes", "PostgreSQL"],
-    highlights: [
-      "Webhook-triggered PR analysis across security, style, architecture, and quality",
-      "Inline review comments, OWASP-focused checks, and secret/SQL injection detection",
-      "LangGraph orchestration with AWS Kubernetes-backed observability",
-    ],
-    visualPath: "/photo/projects/code-reviewer-banner.svg",
-    links: {
-      github: "https://github.com/AbhiKesarwani/AI_Reviewer",
-    },
-    featured: true,
-  },
-  {
     title: "SecureDocAI",
     description:
       "Privacy-preserving offline document intelligence system combining OCR, hybrid BM25 + vector retrieval, cross-encoder reranking, local LLMs, and evidence-based confidence scoring.",
@@ -49,21 +33,6 @@ const projects: ProjectCard[] = [
     featured: true,
   },
   {
-    title: "ThyroLens AI",
-    description:
-      "Research-oriented thyroid image classification and explainability prototype combining FibonacciNet, Grad-CAM, image-quality checks, and calibrated model outputs for AI decision support.",
-    technologies: ["Python", "Deep Learning", "FibonacciNet", "Grad-CAM", "FastAPI", "Streamlit"],
-    highlights: [
-      "Binary thyroid image classification with Grad-CAM visualizations",
-      "Image-quality and input-similarity checks with probability calibration",
-      "Engineering-level reliability signals and downloadable decision-support reports",
-    ],
-    visualPath: "/photo/projects/thyrolens-banner.svg",
-    links: {
-      github: "https://github.com/ajiteshchanna/ThyroLensAI",
-    },
-  },
-  {
     title: "AI Interview Coach",
     description:
       "Real-time speech-to-speech AI interview platform that conducts contextual technical interviews using WebRTC, Deepgram STT, Groq LLM, and Cartesia TTS, with dynamic follow-up questions and an animated interviewer.",
@@ -76,6 +45,37 @@ const projects: ProjectCard[] = [
     visualPath: "/photo/projects/interview-coach-banner.svg",
     links: {
       github: "https://github.com/AbhiKesarwani/AI_Interview_Coach",
+    },
+  },
+  {
+    title: "AI-Powered Code Review",
+    description:
+      "AI-powered GitHub code review platform that analyzes pull requests using parallel AI agents for security, code quality, maintainability, and architectural issues, then delivers actionable findings with compliance-aware insights.",
+    technologies: ["Python", "AI", "LangGraph", "GitHub App", "AWS", "Docker", "Kubernetes", "PostgreSQL"],
+    highlights: [
+      "Webhook-triggered PR analysis across security, style, architecture, and quality",
+      "Inline review comments, OWASP-focused checks, and secret/SQL injection detection",
+      "LangGraph orchestration with AWS Kubernetes-backed observability",
+    ],
+    visualPath: "/photo/projects/code-reviewer-banner.svg",
+    links: {
+      github: "https://github.com/AbhiKesarwani/AI_Reviewer",
+    },
+    featured: true,
+  },
+  {
+    title: "ThyroLens AI",
+    description:
+      "Research-oriented thyroid image classification and explainability prototype combining FibonacciNet, Grad-CAM, image-quality checks, and calibrated model outputs for AI decision support.",
+    technologies: ["Python", "Deep Learning", "FibonacciNet", "Grad-CAM", "FastAPI", "Streamlit"],
+    highlights: [
+      "Binary thyroid image classification with Grad-CAM visualizations",
+      "Image-quality and input-similarity checks with probability calibration",
+      "Engineering-level reliability signals and downloadable decision-support reports",
+    ],
+    visualPath: "/photo/projects/thyrolens-banner.svg",
+    links: {
+      github: "https://github.com/ajiteshchanna/ThyroLensAI",
     },
   },
   {

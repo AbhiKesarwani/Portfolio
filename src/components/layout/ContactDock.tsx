@@ -86,7 +86,7 @@ export function ContactDock() {
   const [isHidden, setIsHidden] = useState(false);
 
   useEffect(() => {
-    const targets = document.querySelectorAll("#contact, .site-footer");
+    const targets = document.querySelectorAll("#projects, #contact, .site-footer");
     const inView = new Set<Element>();
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {

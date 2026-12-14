@@ -18,7 +18,7 @@ const skillGroups: SkillGroup[] = [
   {
     title: "Generative AI",
     icon: Sparkles,
-    items: ["LLMs", "RAG", "Fine-tuning", "Transformers", "Prompt Engineering"],
+    items: ["LLMs", "RAG", "Fine-tuning", "Transformers", "Prompt Engineering", "LangChain"],
   },
   {
     title: "Programming",
