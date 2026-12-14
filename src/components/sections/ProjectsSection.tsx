@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Database, ExternalLink, FileText, GitBranch, Github, ShieldCheck } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, Github, } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 type ProjectCard = {
@@ -197,29 +197,6 @@ export function ProjectsSection() {
 
       <div className="projects-carousel reveal-on-scroll">
         <div className="projects-carousel-shell">
-          <div className="project-carousel-controls" aria-hidden="true">
-            <button
-              type="button"
-              className="project-carousel-arrow project-carousel-arrow-prev"
-              onClick={() => scrollByCard(-1)}
-              disabled={!canScrollPrev}
-              tabIndex={-1}
-              aria-label="Scroll projects left"
-            >
-              <ChevronLeft size={16} />
-            </button>
-            <button
-              type="button"
-              className="project-carousel-arrow project-carousel-arrow-next"
-              onClick={() => scrollByCard(1)}
-              disabled={!canScrollNext}
-              tabIndex={-1}
-              aria-label="Scroll projects right"
-            >
-              <ChevronRight size={16} />
-            </button>
-          </div>
-
           <div
             ref={trackRef}
             className="projects-grid"
@@ -240,7 +217,7 @@ export function ProjectsSection() {
 
                 <div className="project-content-stack">
                   <div className="project-tech-list" aria-label={`${project.title} technologies`}>
-                    {project.technologies.map((tech) => (
+                    {project.technologies.slice(0, 5).map((tech) => (
                       <span key={tech}>{tech}</span>
                     ))}
                   </div>
@@ -270,24 +247,32 @@ export function ProjectsSection() {
                       ) : null}
                     </div>
                   ) : null}
-
-                  <div className="project-meta-icons" aria-hidden="true">
-                    <span>
-                      <ShieldCheck size={14} /> Verified Scope
-                    </span>
-                    <span>
-                      <Database size={14} /> Structured Data
-                    </span>
-                    <span>
-                      <GitBranch size={14} /> Engineering Workflow
-                    </span>
-                    <span>
-                      <FileText size={14} /> Technical Notes
-                    </span>
-                  </div>
                 </div>
               </article>
             ))}
+          </div>
+
+          <div className="project-carousel-controls" aria-hidden="true">
+            <button
+              type="button"
+              className="project-carousel-arrow project-carousel-arrow-prev"
+              onClick={() => scrollByCard(-1)}
+              disabled={!canScrollPrev}
+              tabIndex={-1}
+              aria-label="Scroll projects left"
+            >
+              <ChevronLeft size={16} />
+            </button>
+            <button
+              type="button"
+              className="project-carousel-arrow project-carousel-arrow-next"
+              onClick={() => scrollByCard(1)}
+              disabled={!canScrollNext}
+              tabIndex={-1}
+              aria-label="Scroll projects right"
+            >
+              <ChevronRight size={16} />
+            </button>
           </div>
         </div>
       </div>

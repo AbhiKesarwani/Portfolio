@@ -9,17 +9,6 @@ type TopNavProps = {
   brandAsset?: string | null;
 };
 
-const accentByLabel: Record<string, string> = {
-  Home: "emerald",
-  About: "cyan",
-  Experience: "blue",
-  Projects: "violet",
-  Research: "amber",
-  Skills: "teal",
-  Achievements: "gold",
-  Contact: "magenta",
-};
-
 type PillRect = { left: number; width: number };
 
 function Ripple({ x, y, onDone }: { x: number; y: number; onDone: () => void }) {
@@ -109,7 +98,6 @@ export function TopNav({ activeHref, resumeHref, brandAsset }: TopNavProps) {
                     href={item.href}
                     className={isActive ? "top-nav-link active" : "top-nav-link"}
                     aria-current={isActive ? "page" : undefined}
-                    data-accent={accentByLabel[item.label] ?? "emerald"}
                     onClick={(event) => handleNavClick(event, item.href)}
                   >
                     {item.label}

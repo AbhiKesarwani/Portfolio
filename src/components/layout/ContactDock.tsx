@@ -1,5 +1,5 @@
 import { Github, Linkedin, Mail } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { socialLinks } from "../../data/navigation";
 
 const iconMap = {
@@ -83,8 +83,27 @@ function ContactDockLink({ label, href }: { label: "LinkedIn" | "GitHub" | "Emai
 }
 
 export function ContactDock() {
+  const [isHidden, setIsHidden] = useState(false);
+
+  useEffect(() => {
+    const targets = document.querySelectorAll("#contact, .site-footer");
+    const inView = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          inView.add(entry.target);
+        } else {
+          inView.delete(entry.target);
+        }
+      });
+      setIsHidden(inView.size > 0);
+    });
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="contact-dock" aria-label="Quick social contact links">
+    <div className={isHidden ? "contact-dock is-hidden" : "contact-dock"} aria-label="Quick social contact links">
       {socialLinks.map((link) => (
         <ContactDockLink key={link.label} label={link.label} href={link.href} />
       ))}

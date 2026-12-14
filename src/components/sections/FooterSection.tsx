@@ -1,3 +1,5 @@
+import { navItems } from "../../data/navigation";
+
 export function FooterSection() {
   return (
     <footer className="site-footer reveal-on-scroll" aria-label="Site footer">
@@ -15,16 +17,11 @@ export function FooterSection() {
           </div>
 
           <nav className="footer-nav" aria-label="Footer navigation">
-            <div className="footer-nav-row footer-nav-row-primary">
-              <a href="#home">Home</a>
-              <a href="#about">About</a>
-              <a href="#experience">Experience</a>
-              <a href="#projects">Projects</a>
-              <a href="#research">Research</a>
-            </div>
-            <div className="footer-nav-row footer-nav-row-secondary">
-              <a href="#achievements">Achievements</a>
-            </div>
+            {navItems.map((item) => (
+              <a key={item.href} href={item.href}>
+                {item.label}
+              </a>
+            ))}
           </nav>
         </div>
 
