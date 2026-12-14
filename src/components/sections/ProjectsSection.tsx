@@ -122,7 +122,7 @@ const projects: ProjectCard[] = [
       "Event, club, venue, and resource management with OTP attendance and certificates",
       "Campus Connect, recommendations, notifications, analytics, calendar, and global search",
     ],
-    visualPath: "/photo/projects/campus-banner.svg",
+    visualPath: "/photo/projects/campus-banner.webp",
     links: {
       github: "https://github.com/AbhiKesarwani/CampusEventsClubResourceManagementSystem",
     },
