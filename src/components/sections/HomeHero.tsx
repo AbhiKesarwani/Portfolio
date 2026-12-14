@@ -13,7 +13,7 @@ const heroAssetPath = "/photo/profile/abhinav-hero.png";
 const heroKickerPhrases = ["HELLO, I'M"];
 
 const metricItems = [
-  { value: "8.90/10", label: "CGPA" },
+  { value: "8.91/10", label: "CGPA" },
   { value: "2+", label: "Internships" },
   { value: "5+", label: "Major Projects" },
   { value: "1", label: "Research Paper" },

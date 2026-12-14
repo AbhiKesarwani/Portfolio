@@ -38,9 +38,9 @@ const projects: ProjectCard[] = [
       "Privacy-preserving offline document intelligence system combining OCR, hybrid BM25 + vector retrieval, cross-encoder reranking, local LLMs, and evidence-based confidence scoring.",
     technologies: ["OCR", "Hybrid Retrieval", "BM25", "Vector Search", "Reranking", "Offline AI"],
     highlights: [
-      "Offline RAG workflows for private document intelligence",
-      "Evidence-grounded responses with confidence scoring",
-      "Semantic plus lexical retrieval for high-recall search",
+      "35K+ indexed chunks from 25+ documents",
+      "125 manually verified benchmark questions with 15+ evaluation metrics",
+      "7 ablation configurations benchmarking hybrid retrieval",
     ],
     visualPath: "/photo/projects/securedocai-banner.svg",
     links: {
