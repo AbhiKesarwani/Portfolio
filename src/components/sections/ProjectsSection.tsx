@@ -49,6 +49,21 @@ const projects: ProjectCard[] = [
     featured: true,
   },
   {
+    title: "ThyroLens AI",
+    description:
+      "Research-oriented thyroid image classification and explainability prototype combining FibonacciNet, Grad-CAM, image-quality checks, and calibrated model outputs for AI decision support.",
+    technologies: ["Python", "Deep Learning", "FibonacciNet", "Grad-CAM", "FastAPI", "Streamlit"],
+    highlights: [
+      "Binary thyroid image classification with Grad-CAM visualizations",
+      "Image-quality and input-similarity checks with probability calibration",
+      "Engineering-level reliability signals and downloadable decision-support reports",
+    ],
+    visualPath: "/photo/projects/thyrolens.svg",
+    links: {
+      github: "https://github.com/ajiteshchanna/ThyroLensAI",
+    },
+  },
+  {
     title: "AI Interview Coach",
     description:
       "Real-time speech-to-speech AI interview platform that conducts contextual technical interviews using WebRTC, Deepgram STT, Groq LLM, and Cartesia TTS, with dynamic follow-up questions and an animated interviewer.",
@@ -61,6 +76,21 @@ const projects: ProjectCard[] = [
     visualPath: "/photo/projects/interview-coach.png",
     links: {
       github: "https://github.com/AbhiKesarwani/AI_Interview_Coach",
+    },
+  },
+  {
+    title: "Computer Vision Waste Detection",
+    description:
+      "End-to-end waste detection system using YOLOv5 for identifying waste objects in images, with a Flask-based prediction interface and Docker-ready cloud deployment.",
+    technologies: ["Python", "YOLOv5", "PyTorch", "Flask", "Docker", "AWS"],
+    highlights: [
+      "YOLOv5-based image detection and prediction workflow",
+      "Flask interface with image upload and live detection routes",
+      "Containerized deployment workflow using Docker, Amazon EC2, and ECR",
+    ],
+    visualPath: "/photo/projects/waste-detection.svg",
+    links: {
+      github: "https://github.com/AbhiKesarwani/Waste_Detection_System",
     },
   },
   {
@@ -95,36 +125,6 @@ const projects: ProjectCard[] = [
     visualPath: "/photo/projects/campus.png",
     links: {
       github: "https://github.com/AbhiKesarwani/CampusEventsClubResourceManagementSystem",
-    },
-  },
-  {
-    title: "Computer Vision Waste Detection",
-    description:
-      "End-to-end waste detection system using YOLOv5 for identifying waste objects in images, with a Flask-based prediction interface and Docker-ready cloud deployment.",
-    technologies: ["Python", "YOLOv5", "PyTorch", "Flask", "Docker", "AWS"],
-    highlights: [
-      "YOLOv5-based image detection and prediction workflow",
-      "Flask interface with image upload and live detection routes",
-      "Containerized deployment workflow using Docker, Amazon EC2, and ECR",
-    ],
-    visualPath: "/photo/projects/waste-detection.svg",
-    links: {
-      github: "https://github.com/AbhiKesarwani/Waste_Detection_System",
-    },
-  },
-  {
-    title: "ThyroLens AI",
-    description:
-      "Research-oriented thyroid image classification and explainability prototype combining FibonacciNet, Grad-CAM, image-quality checks, and calibrated model outputs for AI decision support.",
-    technologies: ["Python", "Deep Learning", "FibonacciNet", "Grad-CAM", "FastAPI", "Streamlit"],
-    highlights: [
-      "Binary thyroid image classification with Grad-CAM visualizations",
-      "Image-quality and input-similarity checks with probability calibration",
-      "Engineering-level reliability signals and downloadable decision-support reports",
-    ],
-    visualPath: "/photo/projects/thyrolens.svg",
-    links: {
-      github: "https://github.com/ajiteshchanna/ThyroLensAI",
     },
   },
 ];
