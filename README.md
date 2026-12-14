@@ -171,7 +171,7 @@ Portfolio/
 
 A resume PDF is included in the repository:
 
-`public/resume/Resume4thYear.pdf`
+`public/resume/Resume_AbhinavKesarwani.pdf`
 
 The portfolio also exposes the resume through its website navigation.
 
