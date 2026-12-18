@@ -45,7 +45,7 @@ export function MobileNav({ open, activeHref, resumeHref, onOpen, onClose }: Mob
   return (
     <>
       <header className="mobile-header">
-        <div className="mobile-brand" aria-label="Abhinav Kesarwani">
+        <div className="mobile-brand">
           <span className="mobile-brand-logo" aria-hidden="true">
             <img src={avatarSrc} alt="Abhinav Kesarwani" className="mobile-brand-image" width={1200} height={960} loading="lazy" decoding="async" />
           </span>

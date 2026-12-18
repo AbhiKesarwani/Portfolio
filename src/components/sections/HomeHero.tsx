@@ -41,7 +41,7 @@ export function HomeHero({ resumeHref }: HomeHeroProps) {
         </h1>
 
         <p className="hero-role">
-          AI Engineer | Machine Learning | Deep Learning | Data Science | Software Engineer
+          Generative AI | LLM Engineering | Machine Learning | Software Engineering
         </p>
 
         <p className="hero-intro">
@@ -93,13 +93,11 @@ export function HomeHero({ resumeHref }: HomeHeroProps) {
 
       <div className="hero-right" aria-hidden="true" ref={parallaxRef}>
         <div className="hero-glow-orb" />
-        <img src="/photo/decorative/ai-orbit.webp" alt="" className="hero-orbit-asset" width={1200} height={800} loading="lazy" decoding="async" />
         <div className="hero-orbit" />
         <div className="hero-code hero-code-top">
           <Sparkles size={13} /> LLM_PIPELINE[OPTIMIZED]
         </div>
         <div className="hero-code hero-code-bottom">RAG_RETRIEVAL score: 0.92</div>
-        <img src="/photo/decorative/code-card.webp" alt="" className="hero-code-card" width={1200} height={800} loading="lazy" decoding="async" />
         <div className="hero-character-frame">
           <img
             src={heroAssetPath}

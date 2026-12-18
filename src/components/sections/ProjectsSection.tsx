@@ -1,15 +1,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { projects, type Project } from "../../data/projects";
-import { ProjectDetailModal, ProjectLinkButtons } from "./ProjectDetailModal";
-
-function ProjectVisual({ path, title }: { path: string; title: string }) {
-  return (
-    <figure className="project-visual" aria-label={`${title} preview`}>
-      <img src={path} alt={`${title} project preview`} className="project-image" width={1600} height={900} loading="lazy" decoding="async" />
-    </figure>
-  );
-}
+import { ProjectDetailModal, ProjectLinkButtons, ProjectVisual } from "./ProjectDetailModal";
 
 export function ProjectsSection() {
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -64,7 +56,7 @@ export function ProjectsSection() {
                 key={project.slug}
                 className={project.featured ? "project-card card-foundation card-featured reveal-on-scroll featured" : "project-card card-foundation card-standard reveal-on-scroll"}
               >
-                <ProjectVisual path={project.image} title={project.title} />
+                <ProjectVisual project={project} />
 
                 <div className="project-card-top">
                   <h3 className="project-title">{project.title}</h3>

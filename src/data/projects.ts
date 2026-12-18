@@ -12,7 +12,8 @@ export type Project = {
   technologies: string[];
   cardTech: string[];
   highlights: string[];
-  image: string;
+  initials: string;
+  image?: string;
   featured?: boolean;
   links: ProjectLinks;
 };
@@ -20,6 +21,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "securedocai",
+    initials: "SD",
     title: "SecureDocAI",
     summary:
       "Fully offline RAG over 35K+ chunks from 25+ documents, combining hybrid BM25 and vector retrieval, cross-encoder reranking, OCR and local models with an evidence-based confidence score.",
@@ -32,7 +34,6 @@ export const projects: Project[] = [
       "125 manually verified benchmark questions with 15+ evaluation metrics",
       "7 ablation configurations benchmarking hybrid retrieval",
     ],
-    image: "/photo/projects/securedocai-banner.svg",
     featured: true,
     links: {
       github: "https://github.com/ajiteshchanna/SecureDocSLMAI",
@@ -40,6 +41,7 @@ export const projects: Project[] = [
   },
   {
     slug: "interview-coach",
+    initials: "IC",
     title: "AI Interview Coach",
     summary:
       "Real-time voice interviewer that asks context-aware follow-up questions from a job description and optional resume, using WebRTC, Deepgram, Groq and Cartesia.",
@@ -52,7 +54,6 @@ export const projects: Project[] = [
       "JD-aware generation with optional resume upload",
       "Low-latency conversational pipeline via WebSockets and AsyncIO",
     ],
-    image: "/photo/projects/interview-coach-banner.svg",
     links: {
       demo: "https://lnkd.in/p/dtSfvYjg",
       github: "https://github.com/AbhiKesarwani/AI_Interview_Coach",
@@ -60,6 +61,7 @@ export const projects: Project[] = [
   },
   {
     slug: "code-reviewer",
+    initials: "CR",
     title: "AI-Powered Code Review",
     summary:
       "GitHub App that reviews pull requests with parallel LangGraph agents for security, quality and architecture, and posts inline findings.",
@@ -72,7 +74,6 @@ export const projects: Project[] = [
       "Inline review comments, OWASP-focused checks, and secret/SQL injection detection",
       "LangGraph orchestration with AWS Kubernetes-backed observability",
     ],
-    image: "/photo/projects/code-reviewer-banner.svg",
     featured: true,
     links: {
       github: "https://github.com/AbhiKesarwani/AI_Reviewer",
@@ -80,6 +81,7 @@ export const projects: Project[] = [
   },
   {
     slug: "thyrolens",
+    initials: "TL",
     title: "ThyroLens AI",
     summary:
       "Research prototype for thyroid image classification with Grad-CAM explanations, image-quality checks and calibrated probabilities.",
@@ -92,7 +94,6 @@ export const projects: Project[] = [
       "Image-quality and input-similarity checks with probability calibration",
       "Engineering-level reliability signals and downloadable decision-support reports",
     ],
-    image: "/photo/projects/thyrolens-banner.svg",
     links: {
       demo: "https://lnkd.in/p/dW44Bghg",
       github: "https://github.com/ajiteshchanna/ThyroLensAI",
@@ -100,6 +101,7 @@ export const projects: Project[] = [
   },
   {
     slug: "campus",
+    initials: "CE",
     title: "Campus Event & Club Resource Management System",
     summary:
       "Flask and MySQL platform for campus clubs, events, attendance, certificates and resources, with role-based access for students, coordinators and admins.",
@@ -112,7 +114,6 @@ export const projects: Project[] = [
       "Event, club, venue, and resource management with OTP attendance and certificates",
       "Campus Connect, recommendations, notifications, analytics, calendar, and global search",
     ],
-    image: "/photo/projects/campus-banner.webp",
     links: {
       demo: "https://lnkd.in/p/dVVyqwsE",
       github: "https://github.com/AbhiKesarwani/CampusEventsClubResourceManagementSystem",
@@ -120,6 +121,7 @@ export const projects: Project[] = [
   },
   {
     slug: "timetable",
+    initials: "TG",
     title: "AI-Powered Academic Timetable Generator",
     summary:
       "Genetic Algorithm timetable generator that builds conflict-free schedules around faculty availability, credits, holidays and cross-semester constraints.",
@@ -135,7 +137,7 @@ export const projects: Project[] = [
       "Public student & faculty timetables",
       "Intelligent handling of impossible schedules",
     ],
-    image: "/photo/projects/timetable-generator-banner.svg",
+    image: "/photo/projects/timetable.webp",
     links: {
       liveDemo: "https://timetable-generator-genetic-algorit.vercel.app/",
       demo: "https://lnkd.in/p/dEKfjW37",
@@ -144,6 +146,7 @@ export const projects: Project[] = [
   },
   {
     slug: "waste-detection",
+    initials: "WD",
     title: "Computer Vision Waste Detection",
     summary:
       "YOLOv5 waste detection with a Flask upload and live-detection interface, containerized with Docker for AWS EC2 deployment.",
@@ -156,7 +159,6 @@ export const projects: Project[] = [
       "Flask interface with image upload and live detection routes",
       "Containerized deployment workflow using Docker, Amazon EC2, and ECR",
     ],
-    image: "/photo/projects/waste-detection-banner.svg",
     links: {
       github: "https://github.com/AbhiKesarwani/Waste_Detection_System",
     },

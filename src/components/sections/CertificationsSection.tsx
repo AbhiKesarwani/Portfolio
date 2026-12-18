@@ -8,8 +8,8 @@ type Certification = {
 const certifications: Certification[] = [
   { title: "Applications of AI for Predictive Maintenance", issuer: "NVIDIA" },
   { title: "Fundamentals of Deep Learning", issuer: "NVIDIA" },
+  { title: "Computer Vision for Industrial Inspection", issuer: "NVIDIA" },
   { title: "Artificial Intelligence Fundamentals", issuer: "IBM" },
-  { title: "Generative AI Fundamentals", issuer: "IBM" },
 ];
 
 export function CertificationsSection() {
@@ -29,7 +29,7 @@ export function CertificationsSection() {
             <h3>{cert.title}</h3>
             <p>{cert.issuer}</p>
             <span className="certification-tag" aria-hidden="true">
-              <BookMarked size={13} /> Verified Certificate
+              <BookMarked size={13} /> Certificate
             </span>
           </article>
         ))}

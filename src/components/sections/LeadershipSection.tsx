@@ -8,8 +8,7 @@ type LeadershipItem = {
 const leadershipItems: LeadershipItem[] = [
   { role: "Placement Coordinator", org: "GSV" },
   { role: "Internship Coordinator", org: "GSV" },
-  { role: "Head — Marketing & PR", org: "Hult Prize GSV" },
-  { role: "Co-Coordinator — PR & Marketing", org: "Business Club, GSV" },
+  { role: "Marketing & PR Co-Coordinator", org: "Business Club" },
 ];
 
 export function LeadershipSection() {

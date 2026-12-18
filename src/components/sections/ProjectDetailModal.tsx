@@ -29,6 +29,43 @@ export function ProjectLinkButtons({ project, className }: { project: Project; c
   );
 }
 
+export function ProjectVisual({ project, className }: { project: Project; className?: string }) {
+  const { title, image, initials, cardTech } = project;
+  if (!image) {
+    return (
+      <figure className={className ? `project-visual project-visual-fallback ${className}` : "project-visual project-visual-fallback"}>
+        <span className="project-fallback-initials" aria-hidden="true">
+          {initials}
+        </span>
+        <span className="project-fallback-title">{title}</span>
+        <ul className="project-fallback-chips" aria-hidden="true">
+          {cardTech.map((tech) => (
+            <li key={tech}>{tech}</li>
+          ))}
+        </ul>
+      </figure>
+    );
+  }
+  return (
+    <figure className={className ? `project-visual project-browser ${className}` : "project-visual project-browser"}>
+      <div className="project-browser-bar" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
+      <img
+        src={image}
+        alt={`${title} project screenshot`}
+        className="project-image"
+        width={1400}
+        height={875}
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+  );
+}
+
 type ProjectDetailModalProps = {
   project: Project;
   onClose: () => void;
@@ -97,14 +134,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
           <X size={18} aria-hidden="true" />
         </button>
 
-        <img
-          src={project.image}
-          alt={`${project.title} project preview`}
-          className="project-modal-image"
-          width={1600}
-          height={900}
-          decoding="async"
-        />
+        <ProjectVisual project={project} className="project-modal-visual" />
 
         <div className="project-modal-body">
           <h3 id={titleId} className="project-modal-title">

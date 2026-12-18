@@ -1,8 +1,11 @@
 import {
   BrainCircuit,
   Braces,
+  ChartColumn,
   CloudCog,
-  Database,
+  Eye,
+  GitBranch,
+  Search,
   Server,
   Sparkles,
   type LucideIcon,
@@ -18,37 +21,47 @@ const skillGroups: SkillGroup[] = [
   {
     title: "Generative AI",
     icon: Sparkles,
-    items: ["LLMs", "RAG", "Fine-tuning", "Transformers", "Prompt Engineering", "LangChain"],
+    items: ["RAG", "LLM Fine-tuning (LoRA)", "Prompt Engineering", "Transformer Models", "Semantic Search"],
   },
   {
     title: "Programming",
     icon: Braces,
-    items: ["Python", "C++", "SQL", "Java", "C"],
+    items: ["Python", "C++", "SQL"],
   },
   {
-    title: "AI/ML",
+    title: "Machine Learning",
     icon: BrainCircuit,
-    items: ["PyTorch", "Hugging Face", "Scikit-learn", "TensorFlow"],
+    items: ["Machine Learning", "Deep Learning", "PyTorch", "Scikit-learn", "Model Training", "Explainable AI"],
   },
   {
-    title: "Retrieval/NLP",
-    icon: Database,
-    items: ["FAISS", "BM25", "Sentence Transformers", "Cross-Encoder"],
+    title: "Computer Vision",
+    icon: Eye,
+    items: ["Computer Vision", "Object Detection", "OCR", "Image Processing"],
   },
   {
-    title: "Backend",
+    title: "LLM & Retrieval",
+    icon: Search,
+    items: ["FAISS", "BM25", "Sentence Transformers", "Cross-Encoder Reranking"],
+  },
+  {
+    title: "Frameworks & Backend",
     icon: Server,
-    items: ["FastAPI", "Flask", "MySQL"],
+    items: ["Hugging Face Transformers", "LangChain", "LangGraph", "FastAPI", "Flask", "Streamlit"],
   },
   {
-    title: "Cloud/DevOps",
+    title: "Data Science & Visualization",
+    icon: ChartColumn,
+    items: ["Pandas", "NumPy", "Matplotlib", "Seaborn", "Plotly", "Power BI"],
+  },
+  {
+    title: "Engineering & MLOps",
+    icon: GitBranch,
+    items: ["ML Pipelines", "Data Validation", "GitHub Actions", "CI/CD", "Docker", "REST APIs", "Microservices"],
+  },
+  {
+    title: "Cloud, Databases & Tools",
     icon: CloudCog,
-    items: ["AWS", "Docker", "Kubernetes", "GitHub Actions", "CI/CD"],
-  },
-  {
-    title: "Data",
-    icon: Database,
-    items: ["Pandas", "NumPy", "Matplotlib", "Streamlit"],
+    items: ["AWS", "EC2", "Kubernetes", "GCP", "MySQL", "PostgreSQL", "Redis", "Linux", "Power Automate", "Git"],
   },
 ];
 

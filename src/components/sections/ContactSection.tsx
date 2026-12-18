@@ -62,11 +62,6 @@ export function ContactSection() {
             })}
           </div>
         </div>
-
-        <div className="contact-visual">
-          <img src="/photo/profile/abhinav-workstation.webp" alt="Abhinav workstation environment" className="contact-image" width={1200} height={960} loading="lazy" decoding="async" />
-          <div className="contact-visual-glow" />
-        </div>
       </div>
     </section>
   );
