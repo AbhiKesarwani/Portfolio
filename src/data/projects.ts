@@ -4,6 +4,11 @@ export type ProjectLinks = {
   demo?: string;
 };
 
+export type DiagramNode = {
+  label: string;
+  group?: string[];
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -12,8 +17,8 @@ export type Project = {
   technologies: string[];
   cardTech: string[];
   highlights: string[];
-  initials: string;
   image?: string;
+  diagram?: DiagramNode[];
   featured?: boolean;
   links: ProjectLinks;
 };
@@ -21,7 +26,6 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "securedocai",
-    initials: "SD",
     title: "SecureDocAI",
     summary:
       "Fully offline RAG over 35K+ chunks from 25+ documents, combining hybrid BM25 and vector retrieval, cross-encoder reranking, OCR and local models with an evidence-based confidence score.",
@@ -35,13 +39,19 @@ export const projects: Project[] = [
       "7 ablation configurations benchmarking hybrid retrieval",
     ],
     featured: true,
+    diagram: [
+      { label: "Documents + OCR" },
+      { label: "Hybrid retrieval (BM25 + FAISS)" },
+      { label: "Cross-encoder rerank" },
+      { label: "Local SLM" },
+      { label: "Confidence score (EBCS)" },
+    ],
     links: {
       github: "https://github.com/ajiteshchanna/SecureDocSLMAI",
     },
   },
   {
     slug: "interview-coach",
-    initials: "IC",
     title: "AI Interview Coach",
     summary:
       "Real-time voice interviewer that asks context-aware follow-up questions from a job description and optional resume, using WebRTC, Deepgram, Groq and Cartesia.",
@@ -54,6 +64,7 @@ export const projects: Project[] = [
       "JD-aware generation with optional resume upload",
       "Low-latency conversational pipeline via WebSockets and AsyncIO",
     ],
+    image: "/photo/projects/interview-coach.webp",
     links: {
       demo: "https://lnkd.in/p/dtSfvYjg",
       github: "https://github.com/AbhiKesarwani/AI_Interview_Coach",
@@ -61,7 +72,6 @@ export const projects: Project[] = [
   },
   {
     slug: "code-reviewer",
-    initials: "CR",
     title: "AI-Powered Code Review",
     summary:
       "GitHub App that reviews pull requests with parallel LangGraph agents for security, quality and architecture, and posts inline findings.",
@@ -75,13 +85,17 @@ export const projects: Project[] = [
       "LangGraph orchestration with AWS Kubernetes-backed observability",
     ],
     featured: true,
+    diagram: [
+      { label: "Pull request webhook" },
+      { label: "LangGraph agents", group: ["Security", "Quality", "Architecture"] },
+      { label: "Inline review comments" },
+    ],
     links: {
       github: "https://github.com/AbhiKesarwani/AI_Reviewer",
     },
   },
   {
     slug: "thyrolens",
-    initials: "TL",
     title: "ThyroLens AI",
     summary:
       "Research prototype for thyroid image classification with Grad-CAM explanations, image-quality checks and calibrated probabilities.",
@@ -94,6 +108,13 @@ export const projects: Project[] = [
       "Image-quality and input-similarity checks with probability calibration",
       "Engineering-level reliability signals and downloadable decision-support reports",
     ],
+    diagram: [
+      { label: "Thyroid image" },
+      { label: "Quality check" },
+      { label: "FibonacciNet classifier" },
+      { label: "Grad-CAM + calibrated probability" },
+      { label: "Decision-support report" },
+    ],
     links: {
       demo: "https://lnkd.in/p/dW44Bghg",
       github: "https://github.com/ajiteshchanna/ThyroLensAI",
@@ -101,7 +122,6 @@ export const projects: Project[] = [
   },
   {
     slug: "campus",
-    initials: "CE",
     title: "Campus Event & Club Resource Management System",
     summary:
       "Flask and MySQL platform for campus clubs, events, attendance, certificates and resources, with role-based access for students, coordinators and admins.",
@@ -114,6 +134,12 @@ export const projects: Project[] = [
       "Event, club, venue, and resource management with OTP attendance and certificates",
       "Campus Connect, recommendations, notifications, analytics, calendar, and global search",
     ],
+    diagram: [
+      { label: "Student / Coordinator / Admin roles" },
+      { label: "Events, clubs, venues, resources" },
+      { label: "OTP attendance + certificates" },
+      { label: "Analytics and notifications" },
+    ],
     links: {
       demo: "https://lnkd.in/p/dVVyqwsE",
       github: "https://github.com/AbhiKesarwani/CampusEventsClubResourceManagementSystem",
@@ -121,7 +147,6 @@ export const projects: Project[] = [
   },
   {
     slug: "timetable",
-    initials: "TG",
     title: "AI-Powered Academic Timetable Generator",
     summary:
       "Genetic Algorithm timetable generator that builds conflict-free schedules around faculty availability, credits, holidays and cross-semester constraints.",
@@ -146,7 +171,6 @@ export const projects: Project[] = [
   },
   {
     slug: "waste-detection",
-    initials: "WD",
     title: "Computer Vision Waste Detection",
     summary:
       "YOLOv5 waste detection with a Flask upload and live-detection interface, containerized with Docker for AWS EC2 deployment.",
@@ -158,6 +182,12 @@ export const projects: Project[] = [
       "YOLOv5-based image detection and prediction workflow",
       "Flask interface with image upload and live detection routes",
       "Containerized deployment workflow using Docker, Amazon EC2, and ECR",
+    ],
+    diagram: [
+      { label: "Image upload" },
+      { label: "YOLOv5 detection" },
+      { label: "Flask interface" },
+      { label: "Docker on EC2/ECR" },
     ],
     links: {
       github: "https://github.com/AbhiKesarwani/Waste_Detection_System",

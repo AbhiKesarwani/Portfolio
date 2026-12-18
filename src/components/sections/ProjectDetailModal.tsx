@@ -29,39 +29,49 @@ export function ProjectLinkButtons({ project, className }: { project: Project; c
   );
 }
 
-export function ProjectVisual({ project, className }: { project: Project; className?: string }) {
-  const { title, image, initials, cardTech } = project;
-  if (!image) {
-    return (
-      <figure className={className ? `project-visual project-visual-fallback ${className}` : "project-visual project-visual-fallback"}>
-        <span className="project-fallback-initials" aria-hidden="true">
-          {initials}
-        </span>
-        <span className="project-fallback-title">{title}</span>
-        <ul className="project-fallback-chips" aria-hidden="true">
-          {cardTech.map((tech) => (
-            <li key={tech}>{tech}</li>
-          ))}
-        </ul>
-      </figure>
-    );
+export function ProjectVisual({ project, className, eager }: { project: Project; className?: string; eager?: boolean }) {
+  const { title, image, diagram } = project;
+  if (!image && !diagram) {
+    return null;
   }
+  const classes = className ? `project-visual project-browser ${className}` : "project-visual project-browser";
   return (
-    <figure className={className ? `project-visual project-browser ${className}` : "project-visual project-browser"}>
+    <figure className={classes}>
       <div className="project-browser-bar" aria-hidden="true">
         <span />
         <span />
         <span />
       </div>
-      <img
-        src={image}
-        alt={`${title} project screenshot`}
-        className="project-image"
-        width={1400}
-        height={875}
-        loading="lazy"
-        decoding="async"
-      />
+      {image ? (
+        <img
+          src={image}
+          alt={`${title} project screenshot`}
+          className="project-image"
+          width={1400}
+          height={875}
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+        />
+      ) : (
+        <ol
+          className="project-diagram"
+          role="img"
+          aria-label={`${title} flow: ${diagram!.map((node) => node.label).join(", then ")}`}
+        >
+          {diagram!.map((node) => (
+            <li key={node.label} className="project-diagram-node" aria-hidden="true">
+              <span>{node.label}</span>
+              {node.group ? (
+                <span className="project-diagram-group">
+                  {node.group.map((item) => (
+                    <span key={item}>{item}</span>
+                  ))}
+                </span>
+              ) : null}
+            </li>
+          ))}
+        </ol>
+      )}
     </figure>
   );
 }

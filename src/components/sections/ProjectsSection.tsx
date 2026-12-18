@@ -51,12 +51,12 @@ export function ProjectsSection() {
             aria-label="Horizontal project showcase"
             tabIndex={0}
           >
-            {projects.map((project) => (
+            {projects.map((project, index) => (
               <article
                 key={project.slug}
                 className={project.featured ? "project-card card-foundation card-featured reveal-on-scroll featured" : "project-card card-foundation card-standard reveal-on-scroll"}
               >
-                <ProjectVisual project={project} />
+                <ProjectVisual project={project} eager={index < 3} />
 
                 <div className="project-card-top">
                   <h3 className="project-title">{project.title}</h3>
