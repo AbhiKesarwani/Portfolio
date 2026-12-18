@@ -4,11 +4,6 @@ export type ProjectLinks = {
   demo?: string;
 };
 
-export type DiagramNode = {
-  label: string;
-  group?: string[];
-};
-
 export type Project = {
   slug: string;
   title: string;
@@ -18,7 +13,6 @@ export type Project = {
   cardTech: string[];
   highlights: string[];
   image?: string;
-  diagram?: DiagramNode[];
   featured?: boolean;
   links: ProjectLinks;
 };
@@ -39,13 +33,6 @@ export const projects: Project[] = [
       "7 ablation configurations benchmarking hybrid retrieval",
     ],
     featured: true,
-    diagram: [
-      { label: "Documents + OCR" },
-      { label: "Hybrid retrieval (BM25 + FAISS)" },
-      { label: "Cross-encoder rerank" },
-      { label: "Local SLM" },
-      { label: "Confidence score (EBCS)" },
-    ],
     links: {
       github: "https://github.com/ajiteshchanna/SecureDocSLMAI",
     },
@@ -85,11 +72,6 @@ export const projects: Project[] = [
       "LangGraph orchestration with AWS Kubernetes-backed observability",
     ],
     featured: true,
-    diagram: [
-      { label: "Pull request webhook" },
-      { label: "LangGraph agents", group: ["Security", "Quality", "Architecture"] },
-      { label: "Inline review comments" },
-    ],
     links: {
       github: "https://github.com/AbhiKesarwani/AI_Reviewer",
     },
@@ -107,13 +89,6 @@ export const projects: Project[] = [
       "Binary thyroid image classification with Grad-CAM visualizations",
       "Image-quality and input-similarity checks with probability calibration",
       "Engineering-level reliability signals and downloadable decision-support reports",
-    ],
-    diagram: [
-      { label: "Thyroid image" },
-      { label: "Quality check" },
-      { label: "FibonacciNet classifier" },
-      { label: "Grad-CAM + calibrated probability" },
-      { label: "Decision-support report" },
     ],
     links: {
       demo: "https://lnkd.in/p/dW44Bghg",
@@ -133,12 +108,6 @@ export const projects: Project[] = [
       "Role-based workflows for Students, Club Coordinators, and Admins",
       "Event, club, venue, and resource management with OTP attendance and certificates",
       "Campus Connect, recommendations, notifications, analytics, calendar, and global search",
-    ],
-    diagram: [
-      { label: "Student / Coordinator / Admin roles" },
-      { label: "Events, clubs, venues, resources" },
-      { label: "OTP attendance + certificates" },
-      { label: "Analytics and notifications" },
     ],
     links: {
       demo: "https://lnkd.in/p/dVVyqwsE",
@@ -182,12 +151,6 @@ export const projects: Project[] = [
       "YOLOv5-based image detection and prediction workflow",
       "Flask interface with image upload and live detection routes",
       "Containerized deployment workflow using Docker, Amazon EC2, and ECR",
-    ],
-    diagram: [
-      { label: "Image upload" },
-      { label: "YOLOv5 detection" },
-      { label: "Flask interface" },
-      { label: "Docker on EC2/ECR" },
     ],
     links: {
       github: "https://github.com/AbhiKesarwani/Waste_Detection_System",

@@ -13,7 +13,6 @@ type MobileNavProps = {
 };
 
 export function MobileNav({ open, activeHref, resumeHref, onOpen, onClose }: MobileNavProps) {
-  const avatarSrc = "/photo/profile/abhinav-hero.webp";
   const panelRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -47,7 +46,7 @@ export function MobileNav({ open, activeHref, resumeHref, onOpen, onClose }: Mob
       <header className="mobile-header">
         <div className="mobile-brand">
           <span className="mobile-brand-logo" aria-hidden="true">
-            <img src={avatarSrc} alt="Abhinav Kesarwani" className="mobile-brand-image" width={1200} height={960} loading="lazy" decoding="async" />
+            <img src="/brand/ak-monogram.svg" alt="" className="mobile-brand-image" width={128} height={128} decoding="async" />
           </span>
         </div>
         <a href="#contact" className="open-pill" aria-label="Open to work" onClick={onClose}>

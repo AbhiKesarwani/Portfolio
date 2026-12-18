@@ -6,7 +6,6 @@ import { PrimaryLinkButton } from "../ui/Button";
 type TopNavProps = {
   activeHref: string;
   resumeHref: string | null;
-  brandAsset?: string | null;
 };
 
 type PillRect = { left: number; width: number };
@@ -20,8 +19,7 @@ function Ripple({ x, y, onDone }: { x: number; y: number; onDone: () => void }) 
   return <span className="top-nav-ripple" style={{ left: x, top: y }} aria-hidden="true" />;
 }
 
-export function TopNav({ activeHref, resumeHref, brandAsset }: TopNavProps) {
-  const avatarSrc = brandAsset ?? "/photo/profile/abhinav-hero.webp";
+export function TopNav({ activeHref, resumeHref }: TopNavProps) {
   const [scrolled, setScrolled] = useState(false);
   const listRef = useRef<HTMLUListElement | null>(null);
   const [pillRect, setPillRect] = useState<PillRect | null>(null);
@@ -73,7 +71,7 @@ export function TopNav({ activeHref, resumeHref, brandAsset }: TopNavProps) {
       <div className={scrolled ? "top-nav is-scrolled" : "top-nav"}>
         <a href="#home" className="top-nav-brand" aria-label="Abhinav Kesarwani home">
           <span className="top-nav-brand-avatar-wrap" aria-hidden="true">
-            <img src={avatarSrc} alt="Abhinav Kesarwani" className="top-nav-brand-image" width={1200} height={960} loading="lazy" decoding="async" />
+            <img src="/brand/ak-monogram.svg" alt="" className="top-nav-brand-image" width={128} height={128} decoding="async" />
           </span>
           <span className="top-nav-brand-text">Abhinav Kesarwani</span>
         </a>

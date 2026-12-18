@@ -17,7 +17,6 @@ function getCurrentHash() {
 export function AppShell() {
   const [activeHref, setActiveHref] = useState("#home");
   const [mobileOpen, setMobileOpen] = useState(false);
-  const brandAsset: string | null = null;
 
   useScrollReveal();
   useCursorGlow();
@@ -104,7 +103,7 @@ export function AppShell() {
       <GlobalBackground />
 
       <div className="desktop-topnav-wrap">
-        <TopNav activeHref={activeHref} resumeHref={resumeHref} brandAsset={brandAsset} />
+        <TopNav activeHref={activeHref} resumeHref={resumeHref} />
       </div>
 
       <div className="mobile-nav-wrap">

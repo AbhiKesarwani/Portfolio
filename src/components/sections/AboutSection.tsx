@@ -11,8 +11,7 @@ export function AboutSection() {
       </div>
 
       <div className="about-grid">
-        <article className="card-foundation card-standard reveal-on-scroll about-intro-card about-intro-layout">
-          <img src="/photo/profile/abhinav-about.webp" alt="Abhinav Kesarwani" className="about-profile-image" width={1024} height={1536} loading="lazy" decoding="async" />
+        <article className="card-foundation card-standard reveal-on-scroll about-intro-card">
           <p>
             I am an AI &amp; Data Science undergraduate at Gati Shakti Vishwavidyalaya focused on
             AI, Generative AI, LLMs, RAG, and building intelligent software systems.

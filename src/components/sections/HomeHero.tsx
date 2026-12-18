@@ -8,8 +8,6 @@ type HomeHeroProps = {
   resumeHref: string | null;
 };
 
-const heroAssetPath = "/photo/profile/abhinav-hero.webp";
-
 const heroKickerPhrases = ["HELLO, I'M"];
 
 const metricItems = [
@@ -98,16 +96,8 @@ export function HomeHero({ resumeHref }: HomeHeroProps) {
           <Sparkles size={13} /> LLM_PIPELINE[OPTIMIZED]
         </div>
         <div className="hero-code hero-code-bottom">RAG_RETRIEVAL score: 0.92</div>
-        <div className="hero-character-frame">
-          <img
-            src={heroAssetPath}
-            alt="Portrait of Abhinav Kesarwani"
-            className="hero-character"
-            width={1200}
-            height={960}
-            loading="eager"
-            decoding="async"
-          />
+        <div className="hero-mark-frame">
+          <img src="/brand/ak-monogram.svg" alt="" className="hero-mark" width={128} height={128} decoding="async" />
         </div>
       </div>
     </section>
