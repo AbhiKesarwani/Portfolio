@@ -16,7 +16,8 @@ export function useMouseParallax<T extends HTMLElement>() {
     }
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+    const isCoarsePointer =
+      window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(hover: none)").matches;
     if (prefersReducedMotion || isCoarsePointer) {
       return;
     }

@@ -4,6 +4,7 @@ import { MainContainer } from "./MainContainer";
 import { MobileNav } from "./MobileNav";
 import { TopNav } from "./TopNav";
 import { ContactDock } from "./ContactDock";
+import { OpenToWork } from "./OpenToWork";
 import { GlobalBackground } from "./GlobalBackground";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 import { useCursorGlow } from "../../hooks/useCursorGlow";
@@ -117,6 +118,7 @@ export function AppShell() {
       </div>
 
       <ContactDock />
+      <OpenToWork />
 
       <div className="shell-layout">
         <MainContainer resumeHref={resumeHref} />

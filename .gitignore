@@ -40,3 +40,6 @@ coverage/
 
 # Local Vercel configuration
 .vercel/
+# Local-only folders
+qa-screens/
+incoming/

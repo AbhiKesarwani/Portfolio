@@ -4,7 +4,7 @@ import { socialLinks } from "../../data/navigation";
 export function AboutSection() {
   return (
     <section id="about" className="about-section" aria-label="About section">
-      <img src="/photo/backgrounds/about-network.png" alt="" className="about-network-bg" />
+      <img src="/photo/backgrounds/about-network.webp" alt="" className="about-network-bg" width={1536} height={1024} loading="lazy" decoding="async" />
       <div className="section-head reveal-on-scroll">
         <p className="section-kicker">About</p>
         <h2>Turning Ideas into Intelligent Solutions</h2>
@@ -12,7 +12,7 @@ export function AboutSection() {
 
       <div className="about-grid">
         <article className="card-foundation card-standard reveal-on-scroll about-intro-card about-intro-layout">
-          <img src="/photo/profile/abhinav-about.png" alt="Abhinav Kesarwani" className="about-profile-image" />
+          <img src="/photo/profile/abhinav-about.webp" alt="Abhinav Kesarwani" className="about-profile-image" width={1024} height={1536} loading="lazy" decoding="async" />
           <p>
             I am an AI &amp; Data Science undergraduate at Gati Shakti Vishwavidyalaya focused on
             AI, Generative AI, LLMs, RAG, and building intelligent software systems.

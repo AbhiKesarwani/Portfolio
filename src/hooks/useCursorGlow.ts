@@ -40,7 +40,8 @@ const GLOW_SELECTOR = [
 export function useCursorGlow() {
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+    const isCoarsePointer =
+      window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(hover: none)").matches;
     if (prefersReducedMotion || isCoarsePointer) {
       return;
     }

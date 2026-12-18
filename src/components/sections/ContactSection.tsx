@@ -1,4 +1,6 @@
 import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { socialLinks } from "../../data/navigation";
+import { PrimaryLinkButton } from "../ui/Button";
 
 const contactLinks = [
   {
@@ -27,6 +29,12 @@ export function ContactSection() {
       <div className="contact-shell card-foundation card-featured reveal-on-scroll">
         <div className="contact-copy">
           <p className="section-kicker">Contact</p>
+          <div className="contact-open-line">
+            <p>Open to full-time opportunities</p>
+            <PrimaryLinkButton href={socialLinks.find((link) => link.label === "Email")?.href ?? "mailto:abhinavkesarwani38@gmail.com"}>
+              <Mail size={14} aria-hidden="true" /> Email
+            </PrimaryLinkButton>
+          </div>
           <h2>
             Have an interesting problem?
             <br />
@@ -56,7 +64,7 @@ export function ContactSection() {
         </div>
 
         <div className="contact-visual">
-          <img src="/photo/profile/abhinav-workstation.png" alt="Abhinav workstation environment" className="contact-image" loading="lazy" />
+          <img src="/photo/profile/abhinav-workstation.webp" alt="Abhinav workstation environment" className="contact-image" width={1200} height={960} loading="lazy" decoding="async" />
           <div className="contact-visual-glow" />
         </div>
       </div>

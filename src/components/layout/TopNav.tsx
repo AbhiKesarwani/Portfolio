@@ -1,6 +1,6 @@
 import { Download } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { navItems, resumeDownloadName } from "../../data/navigation";
+import { navItems, resumeDownloadName, expectedResumePath } from "../../data/navigation";
 import { PrimaryLinkButton } from "../ui/Button";
 
 type TopNavProps = {
@@ -21,7 +21,7 @@ function Ripple({ x, y, onDone }: { x: number; y: number; onDone: () => void }) 
 }
 
 export function TopNav({ activeHref, resumeHref, brandAsset }: TopNavProps) {
-  const avatarSrc = brandAsset ?? "/photo/profile/abhinav-hero.png";
+  const avatarSrc = brandAsset ?? "/photo/profile/abhinav-hero.webp";
   const [scrolled, setScrolled] = useState(false);
   const listRef = useRef<HTMLUListElement | null>(null);
   const [pillRect, setPillRect] = useState<PillRect | null>(null);
@@ -73,7 +73,7 @@ export function TopNav({ activeHref, resumeHref, brandAsset }: TopNavProps) {
       <div className={scrolled ? "top-nav is-scrolled" : "top-nav"}>
         <a href="#home" className="top-nav-brand" aria-label="Abhinav Kesarwani home">
           <span className="top-nav-brand-avatar-wrap" aria-hidden="true">
-            <img src={avatarSrc} alt="Abhinav Kesarwani" className="top-nav-brand-image" />
+            <img src={avatarSrc} alt="Abhinav Kesarwani" className="top-nav-brand-image" width={1200} height={960} loading="lazy" decoding="async" />
           </span>
           <span className="top-nav-brand-text">Abhinav Kesarwani</span>
         </a>
@@ -119,8 +119,12 @@ export function TopNav({ activeHref, resumeHref, brandAsset }: TopNavProps) {
         </nav>
 
         <div className="top-nav-actions">
+          <a href="#contact" className="open-pill" aria-label="Open to work">
+            <span className="open-dot" aria-hidden="true" />
+            <span className="open-pill-text">Open to work</span>
+          </a>
           <PrimaryLinkButton
-            href={resumeHref ?? "/resume/Resume4thYear.pdf"}
+            href={resumeHref ?? expectedResumePath}
             download={resumeDownloadName}
             className="top-nav-resume"
             ariaLabel="Download resume PDF"

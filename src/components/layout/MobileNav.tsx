@@ -1,6 +1,6 @@
 import { Download, Menu, X } from "lucide-react";
 import { useEffect, useRef } from "react";
-import { navItems, resumeDownloadName } from "../../data/navigation";
+import { navItems, resumeDownloadName, expectedResumePath } from "../../data/navigation";
 import { PrimaryLinkButton } from "../ui/Button";
 import { SocialLinks } from "./SocialLinks";
 
@@ -13,7 +13,7 @@ type MobileNavProps = {
 };
 
 export function MobileNav({ open, activeHref, resumeHref, onOpen, onClose }: MobileNavProps) {
-  const avatarSrc = "/photo/profile/abhinav-hero.png";
+  const avatarSrc = "/photo/profile/abhinav-hero.webp";
   const panelRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -47,9 +47,13 @@ export function MobileNav({ open, activeHref, resumeHref, onOpen, onClose }: Mob
       <header className="mobile-header">
         <div className="mobile-brand" aria-label="Abhinav Kesarwani">
           <span className="mobile-brand-logo" aria-hidden="true">
-            <img src={avatarSrc} alt="Abhinav Kesarwani" className="mobile-brand-image" />
+            <img src={avatarSrc} alt="Abhinav Kesarwani" className="mobile-brand-image" width={1200} height={960} loading="lazy" decoding="async" />
           </span>
         </div>
+        <a href="#contact" className="open-pill" aria-label="Open to work" onClick={onClose}>
+          <span className="open-dot" aria-hidden="true" />
+          <span className="open-pill-text">Open to work</span>
+        </a>
         <button
           type="button"
           className="icon-button"
@@ -96,7 +100,7 @@ export function MobileNav({ open, activeHref, resumeHref, onOpen, onClose }: Mob
         <div className="mobile-drawer-footer">
           <SocialLinks compact />
           <PrimaryLinkButton
-            href={resumeHref ?? "/resume/Resume4thYear.pdf"}
+            href={resumeHref ?? expectedResumePath}
             download={resumeDownloadName}
             ariaLabel="Download resume PDF"
           >

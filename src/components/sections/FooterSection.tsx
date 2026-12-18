@@ -12,7 +12,7 @@ export function FooterSection() {
 
           <div className="footer-centerpiece">
             <div className="footer-emblem" aria-hidden="true">
-              <img src="/brand/ak-monogram.svg" alt="" className="footer-emblem-mark" />
+              <img src="/brand/ak-monogram.svg" alt="" className="footer-emblem-mark" width={128} height={128} loading="lazy" decoding="async" />
             </div>
           </div>
 

@@ -7,6 +7,8 @@ type ExperienceItem = {
   period: string;
   logo: string;
   logoAlt: string;
+  logoWidth: number;
+  logoHeight: number;
   highlights?: string[];
 };
 
@@ -18,6 +20,8 @@ const experienceItems: ExperienceItem[] = [
     period: "May 2026 – Aug 2026",
     logo: "/photo/experience/siemens-logo.svg",
     logoAlt: "Siemens logo",
+    logoWidth: 210,
+    logoHeight: 50,
     highlights: [
       "Delivered five engineering automation and software projects across engineering workflows",
       "Reduced project execution time by ~15% while reducing manual intervention",
@@ -30,6 +34,8 @@ const experienceItems: ExperienceItem[] = [
     period: "May 2025-Jun 2025",
     logo: "/photo/experience/dmrc-logo.svg",
     logoAlt: "Delhi Metro Rail Corporation logo",
+    logoWidth: 279,
+    logoHeight: 279,
     highlights: [
       "Developed and deployed DMRC Indoor Navigation System",
       "Supporting 100+ daily visitors",
@@ -41,7 +47,7 @@ const experienceItems: ExperienceItem[] = [
 export function ExperienceSection() {
   return (
     <section id="experience" className="experience-section" aria-label="Experience section">
-      <img src="/photo/backgrounds/experience-circuit.png" alt="" className="experience-circuit-bg" />
+      <img src="/photo/backgrounds/experience-circuit.webp" alt="" className="experience-circuit-bg" width={1536} height={1024} loading="lazy" decoding="async" />
       <div className="section-head reveal-on-scroll">
         <p className="section-kicker">Experience</p>
         <h2>Industry Experience</h2>
@@ -55,7 +61,7 @@ export function ExperienceSection() {
               <header>
                 <div className="timeline-card-heading">
                   <span className="timeline-logo-badge">
-                    <img src={item.logo} alt={item.logoAlt} className="timeline-logo" />
+                    <img src={item.logo} alt={item.logoAlt} className="timeline-logo" width={item.logoWidth} height={item.logoHeight} loading="lazy" decoding="async" />
                   </span>
                   <div>
                     <h3>{item.role}</h3>

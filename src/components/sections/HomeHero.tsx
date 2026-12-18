@@ -1,5 +1,5 @@
 import { Download, Github, Linkedin, Mail, Sparkles } from "lucide-react";
-import { socialLinks, resumeDownloadName } from "../../data/navigation";
+import { socialLinks, resumeDownloadName, expectedResumePath } from "../../data/navigation";
 import { PrimaryLinkButton, SecondaryLinkButton } from "../ui/Button";
 import { useMouseParallax } from "../../hooks/useMouseParallax";
 import { useTypewriter } from "../../hooks/useTypewriter";
@@ -8,7 +8,7 @@ type HomeHeroProps = {
   resumeHref: string | null;
 };
 
-const heroAssetPath = "/photo/profile/abhinav-hero.png";
+const heroAssetPath = "/photo/profile/abhinav-hero.webp";
 
 const heroKickerPhrases = ["HELLO, I'M"];
 
@@ -27,6 +27,10 @@ export function HomeHero({ resumeHref }: HomeHeroProps) {
   return (
     <section id="home" className="home-hero" aria-label="Home hero">
       <div className="hero-left">
+        <p className="hero-open-badge">
+          <span className="open-dot" aria-hidden="true" />
+          Open to full-time opportunities
+        </p>
         <p className="hero-kicker">
           <span className="hero-kicker-text">{kickerText}</span>
           {!prefersReducedMotion ? <span className="hero-kicker-cursor" aria-hidden="true" /> : null}
@@ -49,7 +53,7 @@ export function HomeHero({ resumeHref }: HomeHeroProps) {
             Explore My Work
           </PrimaryLinkButton>
           <SecondaryLinkButton
-            href={resumeHref ?? "/resume/Resume4thYear.pdf"}
+            href={resumeHref ?? expectedResumePath}
             download={resumeDownloadName}
             ariaLabel="Download resume PDF"
           >
@@ -89,18 +93,22 @@ export function HomeHero({ resumeHref }: HomeHeroProps) {
 
       <div className="hero-right" aria-hidden="true" ref={parallaxRef}>
         <div className="hero-glow-orb" />
-        <img src="/photo/decorative/ai-orbit.png" alt="" className="hero-orbit-asset" />
+        <img src="/photo/decorative/ai-orbit.webp" alt="" className="hero-orbit-asset" width={1200} height={800} loading="lazy" decoding="async" />
         <div className="hero-orbit" />
         <div className="hero-code hero-code-top">
           <Sparkles size={13} /> LLM_PIPELINE[OPTIMIZED]
         </div>
         <div className="hero-code hero-code-bottom">RAG_RETRIEVAL score: 0.92</div>
-        <img src="/photo/decorative/code-card.png" alt="" className="hero-code-card" />
+        <img src="/photo/decorative/code-card.webp" alt="" className="hero-code-card" width={1200} height={800} loading="lazy" decoding="async" />
         <div className="hero-character-frame">
           <img
             src={heroAssetPath}
             alt="Portrait of Abhinav Kesarwani"
             className="hero-character"
+            width={1200}
+            height={960}
+            loading="eager"
+            decoding="async"
           />
         </div>
       </div>
