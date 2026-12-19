@@ -2823,7 +2823,8 @@ a {
   transform: none;
 }
 
-.home-hero,
+/* The hero is left out: it is on screen at load, and content that starts fully
+   transparent is not counted as painted until something repaints it. */
 .experience-section,
 .projects-section,
 .research-section,
@@ -2838,7 +2839,6 @@ a {
   transition: opacity 280ms ease, transform 280ms ease;
 }
 
-.home-hero.is-visible,
 .experience-section.is-visible,
 .projects-section.is-visible,
 .research-section.is-visible,
@@ -4157,5 +4157,32 @@ html:has(.opportunity-popup[open]) {
 @keyframes popup-fade {
   from {
     opacity: 0;
+  }
+}
+
+@media (max-width: 359px), (max-width: 479px) and (max-height: 600px) {
+  .opportunity-popup-panel {
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-3) var(--space-3);
+  }
+
+  .opportunity-popup-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .opportunity-popup-description {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .opportunity-popup-roles li {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+
+  .opportunity-popup-actions {
+    gap: var(--space-2);
+    margin-top: 0;
   }
 }
