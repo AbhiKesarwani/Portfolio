@@ -7,7 +7,7 @@ export function FooterSection() {
         <div className="footer-top">
           <div className="footer-brand-cluster">
             <p className="footer-brand">Abhinav Kesarwani</p>
-            <p className="footer-role">AI Engineer • Machine Learning • Deep Learning • LLMs • RAG</p>
+            <p className="footer-role">Generative AI&nbsp;| LLM Engineering&nbsp;| Machine Learning&nbsp;| Software Engineering</p>
           </div>
 
           <div className="footer-centerpiece">
