@@ -7,7 +7,8 @@ type ExperienceItem = {
   period: string;
   logo: string;
   logoAlt: string;
-  highlights?: string[];
+  metrics: string[];
+  highlights: string[];
 };
 
 const experienceItems: ExperienceItem[] = [
@@ -15,25 +16,27 @@ const experienceItems: ExperienceItem[] = [
     company: "Siemens",
     role: "Technical Intern",
     location: "Pune, Maharashtra",
-    period: "May 2026 – Aug 2026",
+    period: "May 2026 – August 2026",
     logo: "/photo/experience/siemens-logo.svg",
     logoAlt: "Siemens logo",
+    metrics: ["5 automation projects", "10 language families", "~15% estimated time savings"],
     highlights: [
-      "Delivered five engineering automation and software projects across engineering workflows",
-      "Reduced project execution time by ~15% while reducing manual intervention",
+      "Developed and delivered five Python-based engineering automation projects across software assurance, test management, data transformation, report generation and quiz processing",
+      "Engineered RailAssure, a FastAPI/React static analysis platform supporting ten language families with security, reliability and compliance analysis",
+      "Automated five RQM maintenance tasks and spreadsheet/report workflows, achieving an estimated 15% cumulative time saving over the corresponding manual processes",
     ],
   },
   {
     company: "Delhi Metro Rail Corporation (DMRC)",
     role: "IT Intern",
-    location: "Delhi, India",
-    period: "May 2025-Jun 2025",
+    location: "New Delhi",
+    period: "May 2025 – June 2025",
     logo: "/photo/experience/dmrc-logo.svg",
     logoAlt: "Delhi Metro Rail Corporation logo",
+    metrics: ["100+ daily visitors", "QR-enabled navigation", "Multi-floor navigation"],
     highlights: [
-      "Developed and deployed DMRC Indoor Navigation System",
-      "Supporting 100+ daily visitors",
-      "Automated trip-chart generation",
+      "Developed and deployed an Indoor Navigation System for the DMRC Academy, supporting 100+ daily visitors through mobile browser-based, QR-enabled indoor and multi-floor navigation",
+      "Automated trip-chart generation to reduce repetitive manual processing and streamline transportation planning workflows",
     ],
   },
 ];
@@ -76,13 +79,17 @@ export function ExperienceSection() {
                 </span>
               </div>
 
-              {item.highlights && item.highlights.length > 0 ? (
-                <ul>
-                  {item.highlights.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              ) : null}
+              <div className="timeline-metrics" aria-label={`${item.company} key metrics`}>
+                {item.metrics.map((metric) => (
+                  <span key={metric}>{metric}</span>
+                ))}
+              </div>
+
+              <ul>
+                {item.highlights.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
             </div>
           </article>
         ))}
