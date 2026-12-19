@@ -6,7 +6,6 @@ import {
   House,
   Send,
   Trophy,
-  UserRound,
   type LucideIcon,
 } from "lucide-react";
 
@@ -18,7 +17,6 @@ export type NavItem = {
 
 export const navItems: NavItem[] = [
   { label: "Home", href: "#home", icon: House },
-  { label: "About", href: "#about", icon: UserRound },
   { label: "Experience", href: "#experience", icon: BriefcaseBusiness },
   { label: "Projects", href: "#projects", icon: Code2 },
   { label: "Research", href: "#research", icon: FlaskConical },

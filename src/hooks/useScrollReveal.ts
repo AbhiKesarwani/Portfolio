@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 const SECTION_REVEAL_SELECTOR =
-  ".home-hero, .about-section, .experience-section, .projects-section, .research-section, .skills-section, .achievements-section, .leadership-section, .certifications-section, .contact-section, .site-footer";
+  ".home-hero, .experience-section, .projects-section, .research-section, .skills-section, .achievements-section, .leadership-section, .certifications-section, .contact-section, .site-footer";
 
 export function useScrollReveal(selector = SECTION_REVEAL_SELECTOR) {
   useEffect(() => {

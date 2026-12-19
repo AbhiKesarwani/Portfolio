@@ -1,5 +1,4 @@
 import { HomeHero } from "../sections/HomeHero";
-import { AboutSection } from "../sections/AboutSection";
 import { ExperienceSection } from "../sections/ExperienceSection";
 import { ProjectsSection } from "../sections/ProjectsSection";
 import { ResearchSection } from "../sections/ResearchSection";
@@ -18,7 +17,6 @@ export function MainContainer({ resumeHref }: MainContainerProps) {
   return (
     <main id="main-content" className="main-content" tabIndex={-1}>
       <HomeHero resumeHref={resumeHref} />
-      <AboutSection />
       <ExperienceSection />
       <ProjectsSection />
       <ResearchSection />

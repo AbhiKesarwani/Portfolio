@@ -1,4 +1,4 @@
-import { Download, Github, Linkedin, Mail, Sparkles } from "lucide-react";
+import { BriefcaseBusiness, Download, Github, GraduationCap, Linkedin, Mail, MapPin, Sparkles } from "lucide-react";
 import { socialLinks, resumeDownloadName } from "../../data/navigation";
 import { PrimaryLinkButton, SecondaryLinkButton } from "../ui/Button";
 import { useMouseParallax } from "../../hooks/useMouseParallax";
@@ -20,6 +20,12 @@ const metricItems = [
   { value: "3+", label: "Achievements" },
 ];
 
+const profileItems = [
+  { icon: GraduationCap, label: "Education", value: "B.Tech AI & Data Science — Gati Shakti Vishwavidyalaya" },
+  { icon: BriefcaseBusiness, label: "Previous Role", value: "Former Technical Intern — Siemens" },
+  { icon: MapPin, label: "Location", value: "Vadodara, Gujarat, India" },
+];
+
 export function HomeHero({ resumeHref }: HomeHeroProps) {
   const parallaxRef = useMouseParallax<HTMLDivElement>();
   const { text: kickerText, prefersReducedMotion } = useTypewriter({ phrases: heroKickerPhrases });
@@ -37,12 +43,24 @@ export function HomeHero({ resumeHref }: HomeHeroProps) {
         </h1>
 
         <p className="hero-role">
-          AI Engineer | Machine Learning | Deep Learning | Data Science | Software Engineer
+          Generative AI&nbsp;| LLM Engineering&nbsp;| Machine Learning&nbsp;| Software Engineering
         </p>
 
         <p className="hero-intro">
-          I build practical AI systems across Machine Learning, Deep Learning, Data Analytics, LLMs, and RAG-powered applications.
+          I build intelligent software systems, privacy-preserving RAG frameworks, and AI-powered automation solutions that solve real-world engineering problems.
         </p>
+
+        <ul className="hero-meta" aria-label="Profile details">
+          {profileItems.map(({ icon: Icon, label, value }) => (
+            <li key={label}>
+              <Icon size={16} aria-hidden="true" />
+              <span>
+                <span className="visually-hidden">{label}: </span>
+                {value}
+              </span>
+            </li>
+          ))}
+        </ul>
 
         <div className="hero-actions">
           <PrimaryLinkButton href="#projects" ariaLabel="Explore my work">

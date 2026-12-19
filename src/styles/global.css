@@ -945,7 +945,6 @@ a {
 .contact-dock-link:focus-visible,
 .project-carousel-arrow:focus-visible,
 .achievement-arrow:focus-visible,
-.about-social-link:focus-visible,
 .hero-social-link:focus-visible,
 .contact-link:focus-visible {
   outline: 2px solid rgba(139, 255, 104, 0.62);
@@ -1105,6 +1104,38 @@ a {
   max-width: 64ch;
   font-size: 17px;
   line-height: 1.72;
+}
+
+.hero-meta {
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.hero-meta li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.hero-meta svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--green-primary);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .hero-actions {
@@ -1400,7 +1431,6 @@ a {
   letter-spacing: -0.015em;
 }
 
-.about-section,
 .experience-section,
 .projects-section,
 .research-section,
@@ -1437,7 +1467,6 @@ a {
 .achievements-section > .achievements-carousel,
 .research-section > .research-card,
 .leadership-section > .leadership-timeline,
-.about-section > .about-grid,
 .experience-section > .experience-timeline,
 .skills-section > .skills-grid,
 .certifications-section > .certifications-grid,
@@ -1446,7 +1475,6 @@ a {
   max-width: 100%;
 }
 
-.about-section::before,
 .experience-section::before,
 .projects-section::before,
 .research-section::before,
@@ -1475,12 +1503,6 @@ a {
   --section-accent: 105, 216, 79;
 }
 
-.about-section {
-  --section-accent: 34, 211, 238;
-  --section-ambient-green-left: 0.052;
-  --section-ambient-green-right: 0.046;
-}
-
 .experience-section {
   --section-accent: 91, 157, 255;
 }
@@ -1488,7 +1510,6 @@ a {
 .projects-section {
   --section-accent: 167, 139, 250;
 }
-
 
 .research-section {
   --section-accent: 240, 184, 79;
@@ -1512,7 +1533,6 @@ a {
 }
 
 .home-hero::after,
-.about-section::after,
 .experience-section::after,
 .projects-section::after,
 .research-section::after,
@@ -1534,8 +1554,6 @@ a {
 
 .home-hero:hover::after,
 .home-hero:focus-within::after,
-.about-section:hover::after,
-.about-section:focus-within::after,
 .experience-section:hover::after,
 .experience-section:focus-within::after,
 .projects-section:hover::after,
@@ -1554,135 +1572,6 @@ a {
 .contact-section:focus-within::after {
   opacity: 1;
   box-shadow: inset 0 0 0 1px rgba(var(--section-accent), 0.12);
-}
-
-.about-grid {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: var(--space-5);
-}
-
-.about-section {
-  margin-top: var(--space-9);
-  position: relative;
-  overflow: hidden;
-}
-
-.about-network-bg {
-  position: absolute;
-  right: -2%;
-  top: -4%;
-  width: min(26vw, 320px);
-  opacity: 0.1;
-  pointer-events: none;
-}
-
-.about-intro-layout {
-  display: grid;
-  grid-template-columns: minmax(200px, 0.7fr) minmax(0, 1fr);
-  gap: var(--space-4);
-  align-items: center;
-}
-
-.about-profile-image {
-  display: block;
-  width: min(100%, 232px);
-  justify-self: center;
-  aspect-ratio: 1023 / 1537;
-  height: auto;
-  object-fit: cover;
-  object-position: 50% 20%;
-  border-radius: calc(var(--radius-md) - 2px);
-  border: 1px solid var(--border-subtle);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
-}
-
-.about-intro-card p {
-  margin: 0;
-  font-size: 18px;
-  line-height: 1.75;
-  color: var(--text-secondary);
-}
-
-.about-info-card {
-  display: grid;
-  align-content: start;
-  grid-template-rows: auto auto;
-  gap: var(--space-5);
-}
-
-.about-info-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: var(--space-4);
-}
-
-.about-info-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  color: var(--text-secondary);
-}
-
-.about-info-list li svg {
-  margin-top: 2px;
-  color: var(--green-primary);
-}
-
-.about-info-list span {
-  display: grid;
-  gap: var(--space-1);
-}
-
-.about-info-list strong {
-  color: var(--text-primary);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.about-info-list em {
-  color: var(--text-secondary);
-  font-style: normal;
-  font-size: 14px;
-  line-height: 1.55;
-}
-
-.about-socials {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-content: start;
-  align-items: stretch;
-  gap: var(--space-2);
-}
-
-.about-social-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 40px;
-  gap: var(--space-2);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 7px 12px;
-  color: var(--text-secondary);
-  font-size: 13px;
-  line-height: 1.1;
-  transition:
-    color var(--transition-fast),
-    border-color var(--transition-fast),
-    background-color var(--transition-fast),
-    transform var(--transition-fast);
-}
-
-.about-social-link:hover {
-  color: var(--text-primary);
-  border-color: var(--border-strong);
-  background: rgba(10, 21, 16, 0.72);
-  transform: translateY(-1px);
 }
 
 .experience-timeline {
@@ -2059,7 +1948,6 @@ a {
     linear-gradient(90deg, rgba(105, 216, 79, 0.06) 1px, transparent 1px);
   background-size: 32px 32px;
 }
-
 
 .project-tech-list {
   display: flex;
@@ -2943,7 +2831,6 @@ a {
 }
 
 .home-hero,
-.about-section,
 .experience-section,
 .projects-section,
 .research-section,
@@ -2959,7 +2846,6 @@ a {
 }
 
 .home-hero.is-visible,
-.about-section.is-visible,
 .experience-section.is-visible,
 .projects-section.is-visible,
 .research-section.is-visible,
@@ -3165,18 +3051,6 @@ a {
     min-height: 460px;
   }
 
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .about-intro-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .about-profile-image {
-    width: min(100%, 248px);
-  }
-
   .projects-grid {
     grid-auto-columns: clamp(312px, 25vw, 336px);
   }
@@ -3216,8 +3090,6 @@ a {
     width: 36px;
     height: 36px;
   }
-
-
 
   .mobile-header {
     position: sticky;
@@ -3339,6 +3211,7 @@ a {
   }
 
   .hero-right {
+    align-self: center;
     min-height: 390px;
   }
 
@@ -3363,7 +3236,6 @@ a {
     bottom: 24%;
   }
 
-  .about-section,
   .experience-section,
   .projects-section,
   .research-section,
@@ -3373,10 +3245,6 @@ a {
   .certifications-section,
   .contact-section {
     margin-top: var(--space-9);
-  }
-
-  .about-section {
-    margin-top: calc(var(--space-9) - var(--space-3));
   }
 
   .experience-timeline {
@@ -3495,7 +3363,6 @@ a {
     white-space: normal;
   }
 
-  .about-section,
   .experience-section,
   .projects-section,
   .research-section,
@@ -3550,13 +3417,8 @@ a {
   .hero-code,
   .hero-orbit-asset,
   .hero-code-card,
-  .about-network-bg,
   .experience-circuit-bg {
     display: none;
-  }
-
-  .about-intro-card p {
-    font-size: 16px;
   }
 
   .experience-timeline {
@@ -3593,11 +3455,9 @@ a {
     font-size: clamp(21px, 7vw, 28px);
   }
 
-
   .research-visual {
     min-height: 164px;
   }
-
 
   .research-image {
     min-height: 164px;
@@ -3660,7 +3520,6 @@ a {
   }
 
   .home-hero,
-  .about-section,
   .experience-section,
   .projects-section,
   .research-section,
@@ -3707,8 +3566,7 @@ a {
   .top-nav-brand:hover,
   .top-nav-link:hover,
   .contact-dock-link:hover .contact-dock-icon,
-  .hero-social-link:hover,
-  .about-social-link:hover {
+  .hero-social-link:hover {
     transform: none;
   }
 }

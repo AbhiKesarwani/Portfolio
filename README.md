@@ -10,7 +10,6 @@ Personal portfolio website for **Abhinav Kesarwani**, showcasing projects, indus
 
 This portfolio is built as a modern, responsive React application with a visual, engineering-focused design. It brings together:
 
-- **About** — profile and background
 - **Experience** — industry internships and engineering work
 - **Projects** — selected AI, software, and data-driven projects
 - **Research** — research work and technical interests
