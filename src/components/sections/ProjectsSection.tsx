@@ -28,38 +28,26 @@ export function ProjectsSection() {
     setCanScrollNext(track.scrollLeft < maxLeft - 4);
   }, []);
 
-  useEffect(() => {
-    updateScrollState();
-    window.addEventListener("resize", updateScrollState);
-    return () => window.removeEventListener("resize", updateScrollState);
-  }, [updateScrollState]);
-
+  // Card widths change with the viewport, so watch the track itself.
   useEffect(() => {
     const track = trackRef.current;
     if (!track) {
       return;
     }
-
-    const onWheel = (event: WheelEvent) => {
-      const shouldShiftHorizontally = Math.abs(event.deltaY) > Math.abs(event.deltaX);
-      const canShift = track.scrollWidth > track.clientWidth;
-      if (shouldShiftHorizontally && canShift) {
-        event.preventDefault();
-        track.scrollBy({ left: event.deltaY, behavior: "auto" });
-      }
-    };
-
-    track.addEventListener("wheel", onWheel, { passive: false });
-    return () => track.removeEventListener("wheel", onWheel);
-  }, []);
+    const observer = new ResizeObserver(updateScrollState);
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, [updateScrollState]);
 
   const scrollByCard = (direction: 1 | -1) => {
     const track = trackRef.current;
-    if (!track) {
+    const card = track?.firstElementChild;
+    if (!track || !(card instanceof HTMLElement)) {
       return;
     }
-    const amount = Math.max(260, Math.round(track.clientWidth * 0.56)) * direction;
-    track.scrollBy({ left: amount, behavior: "smooth" });
+    const gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.scrollBy({ left: (card.offsetWidth + gap) * direction, behavior: reducedMotion ? "instant" : "smooth" });
   };
 
   return (
@@ -89,42 +77,27 @@ export function ProjectsSection() {
 
                 <ProjectVisual path={project.visualPath} title={project.title} />
 
-                <div className="project-content-stack">
-                  <div className="project-tech-list" aria-label={`${project.title} technologies`}>
-                    {project.technologies.map((tech) => (
-                      <span key={tech}>{tech}</span>
-                    ))}
-                  </div>
-
-                  <ul className="project-highlights" aria-label={`${project.title} key information`}>
-                    {project.highlights.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-
-                  <ProjectResourceLinks project={project}>
-                    <button
-                      type="button"
-                      className="project-read-more"
-                      aria-haspopup="dialog"
-                      aria-label={`Read more about ${project.title}`}
-                      onClick={() => setSelected(project)}
-                    >
-                      <BookOpen size={11} aria-hidden="true" /> Read More
-                    </button>
-                  </ProjectResourceLinks>
-                </div>
+                <ProjectResourceLinks project={project}>
+                  <button
+                    type="button"
+                    className="project-read-more"
+                    aria-haspopup="dialog"
+                    aria-label={`Read more about ${project.title}`}
+                    onClick={() => setSelected(project)}
+                  >
+                    <BookOpen size={11} aria-hidden="true" /> Read More
+                  </button>
+                </ProjectResourceLinks>
               </article>
             ))}
           </div>
 
-          <div className="project-carousel-controls" aria-hidden="true">
+          <div className="project-carousel-controls">
             <button
               type="button"
               className="project-carousel-arrow project-carousel-arrow-prev"
               onClick={() => scrollByCard(-1)}
-              disabled={!canScrollPrev}
-              tabIndex={-1}
+              aria-disabled={!canScrollPrev}
               aria-label="Scroll projects left"
             >
               <ChevronLeft size={16} />
@@ -133,8 +106,7 @@ export function ProjectsSection() {
               type="button"
               className="project-carousel-arrow project-carousel-arrow-next"
               onClick={() => scrollByCard(1)}
-              disabled={!canScrollNext}
-              tabIndex={-1}
+              aria-disabled={!canScrollNext}
               aria-label="Scroll projects right"
             >
               <ChevronRight size={16} />

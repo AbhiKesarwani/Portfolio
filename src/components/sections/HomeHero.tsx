@@ -94,15 +94,6 @@ export function HomeHero({ resumeHref }: HomeHeroProps) {
             );
           })}
         </div>
-
-        <div className="hero-metrics" aria-label="Key profile metrics">
-          {metricItems.map((item) => (
-            <article key={item.label} className="hero-metric-card card-foundation card-small">
-              <p className="metric-value">{item.value}</p>
-              <p className="metric-label">{item.label}</p>
-            </article>
-          ))}
-        </div>
       </div>
 
       <div className="hero-right" aria-hidden="true" ref={parallaxRef}>
@@ -121,6 +112,15 @@ export function HomeHero({ resumeHref }: HomeHeroProps) {
             className="hero-character"
           />
         </div>
+      </div>
+
+      <div className="hero-metrics" aria-label="Key profile metrics">
+        {metricItems.map((item) => (
+          <article key={item.label} className="hero-metric-card card-foundation card-small">
+            <p className="metric-value">{item.value}</p>
+            <p className="metric-label">{item.label}</p>
+          </article>
+        ))}
       </div>
     </section>
   );

@@ -39,7 +39,7 @@ export const projects: Project[] = [
   {
     title: "SecureDocAI",
     description:
-      "An offline Retrieval-Augmented Generation system for querying private documents. It combines OCR, FAISS and BM25 hybrid retrieval, cross-encoder reranking and local small language models, returning cited answers with an evidence-based confidence score.",
+      "Ask questions about private documents without sending them online. This offline Retrieval-Augmented Generation system reads text and scanned files, combines FAISS and BM25 search with reranking, and uses local language models to return cited, confidence-scored answers.",
     technologies: ["FAISS", "BM25", "Cross-Encoder", "OCR", "Local SLMs"],
     highlights: [
       "Research evaluation: 35K+ indexed chunks from 25+ documents",
@@ -90,7 +90,7 @@ export const projects: Project[] = [
   {
     title: "AI Interview Coach",
     description:
-      "A browser-based, speech-to-speech interview practice platform. A Pipecat pipeline links WebRTC audio, Deepgram transcription, a Groq-hosted language model and Cartesia speech synthesis to ask context-aware follow-up questions based on the job description.",
+      "A browser-based voice interview practice platform. An AI interviewer asks follow-up questions based on the job description and your answers, in a friendly, standard or strict style. Built with Pipecat, WebRTC, FastAPI, Deepgram and Groq.",
     technologies: ["Pipecat", "FastAPI", "WebRTC", "Deepgram", "Groq"],
     highlights: [
       "Real-time speech-to-speech interviews in the browser",
@@ -136,7 +136,7 @@ export const projects: Project[] = [
   {
     title: "AI-Powered Code Review",
     description:
-      "A GitHub App that reviews pull requests with four parallel LangGraph agents covering static analysis, security, style and architecture. FastAPI services process webhooks and post findings as review comments on the pull request.",
+      "A GitHub App that automatically reviews pull requests. Four parallel LangGraph agents check code quality, security, style and architecture, then post inline comments with severity levels. Patterns learned from merged pull requests inform later style reviews.",
     technologies: ["LangGraph", "FastAPI", "PostgreSQL", "Docker", "Kubernetes"],
     highlights: [
       "Four review agents run in parallel on each pull request",
@@ -164,6 +164,7 @@ export const projects: Project[] = [
         "Parallel static analysis, security, style and architecture agents",
         "Security prompts covering OWASP Top 10 risks, hardcoded secrets and SQL injection",
         "Duplicate findings removed before posting",
+        "Inline review comments with severity levels on GitHub",
         "Stored patterns fed back into later style reviews",
         "Langfuse tracing with Prometheus and Grafana monitoring",
         "Scheduled RAGAS evaluation script with a faithfulness threshold",
@@ -182,7 +183,7 @@ export const projects: Project[] = [
   {
     title: "ThyroLens AI",
     description:
-      "An educational decision-support application for thyroid image classification. It integrates an externally published FibonacciNet model with Grad-CAM explanations, probability calibration, image-quality checks and reliability signals. It is not a clinical diagnostic tool.",
+      "An educational tool for exploring thyroid image classification. It adds Grad-CAM heatmaps, calibrated probabilities, image-quality and unfamiliar-input checks and downloadable reports around an externally published FibonacciNet model. It is not a clinical diagnostic tool.",
     technologies: ["TensorFlow", "FibonacciNet", "Grad-CAM", "FastAPI", "Streamlit"],
     highlights: [
       "Grad-CAM heatmaps over the input image",
@@ -243,7 +244,7 @@ export const projects: Project[] = [
   {
     title: "Computer Vision Waste Detection",
     description:
-      "A YOLOv5 object detection project for waste images, with data validation, model training and inference through a Flask interface. Docker and GitHub Actions configuration supports AWS deployment. Trained waste-specific weights are not published.",
+      "An object detection project for waste images, covering data validation, YOLOv5 training and predictions from uploaded images or a server camera through Flask. Docker and GitHub Actions support AWS deployment. Trained waste-specific weights are not published.",
     technologies: ["YOLOv5", "PyTorch", "Flask", "Docker", "AWS"],
     highlights: [
       "Data ingestion, validation and YOLOv5 training pipeline",
@@ -287,7 +288,7 @@ export const projects: Project[] = [
   {
     title: "AI-Powered Academic Timetable Generator",
     description:
-      "A Flask web application that generates academic timetables with a genetic algorithm. It schedules lectures around subject credits, working hours, breaks, holidays and faculty commitments across semesters, and reports lectures it cannot place.",
+      "A Flask web application that builds academic timetables using a genetic algorithm. It handles credits, breaks, holidays and faculty clashes across semesters, reports lectures it cannot place, and publishes timetable views for students and faculty.",
     technologies: ["Python", "Genetic Algorithm", "Flask", "MySQL", "JavaScript"],
     highlights: [
       "Faculty conflicts blocked across semesters",
@@ -314,7 +315,9 @@ export const projects: Project[] = [
         "Review, adjust and publish the best timetable",
       ],
       features: [
-        "Faculty-aware conflict prevention across classes",
+        "Faculty-aware conflict prevention across classes and semesters",
+        "Holiday and break-aware scheduling",
+        "Public student and faculty timetable views",
         "At most two lectures of one subject per day",
         "Priority-weighted fitness with rewards for spreading subjects",
         "Clear reasons for lectures that cannot be scheduled",
@@ -335,7 +338,7 @@ export const projects: Project[] = [
   {
     title: "Campus Event & Club Resource Management System",
     description:
-      "A Flask and MySQL platform for managing campus clubs, events and resources. It provides role-based workflows for students, coordinators and administrators, OTP attendance, certificate generation, venue clash prevention and an AI assistant.",
+      "A Flask and MySQL platform for running campus clubs and events, with separate access for students, coordinators and administrators. It prevents venue clashes, records OTP attendance, generates certificates and includes Campus Connect messaging with an AI assistant.",
     technologies: ["Python", "Flask", "MySQL", "JavaScript", "OpenRouter"],
     highlights: [
       "Role-based access for students, coordinators and admins",
@@ -366,6 +369,7 @@ export const projects: Project[] = [
         "Venue directory with double-booking prevention",
         "Weighted event recommendations based on participation",
         "Notifications, calendar, search and analytics dashboards",
+        "Campus Connect messaging with an AI assistant",
         "Assistant with rate limiting and multi-model fallback",
       ],
       stack: [

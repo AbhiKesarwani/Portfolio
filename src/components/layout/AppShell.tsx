@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { expectedResumePath, navItems } from "../../data/navigation";
 import { MainContainer } from "./MainContainer";
 import { MobileNav } from "./MobileNav";
@@ -17,6 +17,8 @@ export function AppShell() {
   const [activeHref, setActiveHref] = useState("#home");
   const [mobileOpen, setMobileOpen] = useState(false);
   const brandAsset: string | null = null;
+  const openMobileNav = useCallback(() => setMobileOpen(true), []);
+  const closeMobileNav = useCallback(() => setMobileOpen(false), []);
 
   useScrollReveal();
   useCursorGlow();
@@ -58,6 +60,11 @@ export function AppShell() {
         if (section.getBoundingClientRect().top <= detectionLine) {
           current = section;
         }
+      }
+      // The last section may be too short to ever reach the line.
+      const page = document.documentElement;
+      if (window.scrollY + page.clientHeight >= page.scrollHeight - 2) {
+        current = sections[sections.length - 1];
       }
       const id = current.getAttribute("id");
       if (id) {
@@ -111,8 +118,8 @@ export function AppShell() {
           open={mobileOpen}
           activeHref={activeHref}
           resumeHref={resumeHref}
-          onOpen={() => setMobileOpen(true)}
-          onClose={() => setMobileOpen(false)}
+          onOpen={openMobileNav}
+          onClose={closeMobileNav}
         />
       </div>
 

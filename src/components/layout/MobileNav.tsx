@@ -15,14 +15,41 @@ type MobileNavProps = {
 export function MobileNav({ open, activeHref, resumeHref, onOpen, onClose }: MobileNavProps) {
   const avatarSrc = "/photo/profile/abhinav-hero.png";
   const panelRef = useRef<HTMLElement | null>(null);
+  const toggleRef = useRef<HTMLButtonElement | null>(null);
+  const closeRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     if (!open) {
       return;
     }
 
-    const onEscape = (event: KeyboardEvent) => {
+    closeRef.current?.focus({ preventScroll: true });
+
+    const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        onClose();
+        toggleRef.current?.focus({ preventScroll: true });
+        return;
+      }
+      const focusable = panelRef.current?.querySelectorAll<HTMLElement>("a[href], button");
+      if (event.key !== "Tab" || !focusable?.length) {
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    // The drawer does not exist at desktop widths, so release the scroll lock there.
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onBreakpoint = () => {
+      if (desktop.matches) {
         onClose();
       }
     };
@@ -33,11 +60,13 @@ export function MobileNav({ open, activeHref, resumeHref, onOpen, onClose }: Mob
       }
     };
 
-    document.addEventListener("keydown", onEscape);
+    document.addEventListener("keydown", onKeyDown);
+    desktop.addEventListener("change", onBreakpoint);
     document.addEventListener("mousedown", onClickOutside);
 
     return () => {
-      document.removeEventListener("keydown", onEscape);
+      document.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", onBreakpoint);
       document.removeEventListener("mousedown", onClickOutside);
     };
   }, [open, onClose]);
@@ -45,12 +74,13 @@ export function MobileNav({ open, activeHref, resumeHref, onOpen, onClose }: Mob
   return (
     <>
       <header className="mobile-header">
-        <div className="mobile-brand" aria-label="Abhinav Kesarwani">
+        <a href="#home" className="mobile-brand" aria-label="Abhinav Kesarwani home">
           <span className="mobile-brand-logo" aria-hidden="true">
             <img src={avatarSrc} alt="Abhinav Kesarwani" className="mobile-brand-image" />
           </span>
-        </div>
+        </a>
         <button
+          ref={toggleRef}
           type="button"
           className="icon-button"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -70,6 +100,18 @@ export function MobileNav({ open, activeHref, resumeHref, onOpen, onClose }: Mob
         className={open ? "mobile-drawer open" : "mobile-drawer"}
         aria-label="Mobile navigation drawer"
       >
+        <button
+          ref={closeRef}
+          type="button"
+          className="icon-button drawer-close"
+          aria-label="Close navigation"
+          onClick={() => {
+            onClose();
+            toggleRef.current?.focus({ preventScroll: true });
+          }}
+        >
+          <X size={18} aria-hidden="true" />
+        </button>
         <nav aria-label="Mobile section navigation">
           <ul className="nav-list mobile">
             {navItems.map((item) => {
