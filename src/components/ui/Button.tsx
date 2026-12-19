@@ -1,10 +1,8 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 type BaseButtonProps = {
   children: ReactNode;
 };
-
-type ButtonProps = BaseButtonProps & ButtonHTMLAttributes<HTMLButtonElement>;
 
 type AnchorProps = BaseButtonProps & {
   href: string;
@@ -16,22 +14,6 @@ type AnchorProps = BaseButtonProps & {
 };
 
 const join = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
-
-export function PrimaryButton({ children, className, ...props }: ButtonProps) {
-  return (
-    <button type="button" className={join("btn btn-primary", className)} {...props}>
-      {children}
-    </button>
-  );
-}
-
-export function SecondaryButton({ children, className, ...props }: ButtonProps) {
-  return (
-    <button type="button" className={join("btn btn-secondary", className)} {...props}>
-      {children}
-    </button>
-  );
-}
 
 export function PrimaryLinkButton({ children, href, target, rel, ariaLabel, download, className }: AnchorProps) {
   return (

@@ -85,7 +85,7 @@ export function SkillsSection() {
                 <h3>{group.title}</h3>
               </header>
 
-              <div className="skill-tags" aria-label={`${group.title} skills`}>
+              <div role="group" className="skill-tags" aria-label={`${group.title} skills`}>
                 {group.items.map((item) => (
                   <span key={item}>{item}</span>
                 ))}

@@ -13,7 +13,7 @@ type MobileNavProps = {
 };
 
 export function MobileNav({ open, activeHref, resumeHref, onOpen, onClose }: MobileNavProps) {
-  const avatarSrc = "/photo/profile/abhinav-hero.png";
+  const avatarSrc = "/photo/profile/abhinav-hero.webp";
   const panelRef = useRef<HTMLElement | null>(null);
   const toggleRef = useRef<HTMLButtonElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
@@ -76,7 +76,7 @@ export function MobileNav({ open, activeHref, resumeHref, onOpen, onClose }: Mob
       <header className="mobile-header">
         <a href="#home" className="mobile-brand" aria-label="Abhinav Kesarwani home">
           <span className="mobile-brand-logo" aria-hidden="true">
-            <img src={avatarSrc} alt="Abhinav Kesarwani" className="mobile-brand-image" />
+            <img src={avatarSrc} alt="" className="mobile-brand-image" />
           </span>
         </a>
         <button

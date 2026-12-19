@@ -3,12 +3,13 @@ import { socialLinks, resumeDownloadName } from "../../data/navigation";
 import { PrimaryLinkButton, SecondaryLinkButton } from "../ui/Button";
 import { useMouseParallax } from "../../hooks/useMouseParallax";
 import { useTypewriter } from "../../hooks/useTypewriter";
+import { availability } from "../../data/availability";
 
 type HomeHeroProps = {
   resumeHref: string | null;
 };
 
-const heroAssetPath = "/photo/profile/abhinav-hero.png";
+const heroAssetPath = "/photo/profile/abhinav-hero.webp";
 
 const heroKickerPhrases = ["HELLO, I'M"];
 
@@ -33,6 +34,15 @@ export function HomeHero({ resumeHref }: HomeHeroProps) {
   return (
     <section id="home" className="home-hero" aria-label="Home hero">
       <div className="hero-left">
+        {availability.enabled ? (
+          <div className="availability-intro">
+            <p className="availability-badge">
+              <span className="availability-dot" aria-hidden="true" />
+              {availability.title}
+            </p>
+            <p className="availability-joining">{availability.joining}</p>
+          </div>
+        ) : null}
         <p className="hero-kicker">
           <span className="hero-kicker-text">{kickerText}</span>
           {!prefersReducedMotion ? <span className="hero-kicker-cursor" aria-hidden="true" /> : null}
@@ -75,7 +85,7 @@ export function HomeHero({ resumeHref }: HomeHeroProps) {
           </SecondaryLinkButton>
         </div>
 
-        <div className="hero-socials" aria-label="Hero social links">
+        <div role="group" className="hero-socials" aria-label="Hero social links">
           {socialLinks.map((link) => {
             const Icon =
               link.label === "LinkedIn" ? Linkedin : link.label === "GitHub" ? Github : Mail;
@@ -98,23 +108,27 @@ export function HomeHero({ resumeHref }: HomeHeroProps) {
 
       <div className="hero-right" aria-hidden="true" ref={parallaxRef}>
         <div className="hero-glow-orb" />
-        <img src="/photo/decorative/ai-orbit.png" alt="" className="hero-orbit-asset" />
+        <img src="/photo/decorative/ai-orbit.webp" alt="" className="hero-orbit-asset" loading="lazy" decoding="async" />
         <div className="hero-orbit" />
         <div className="hero-code hero-code-top">
           <Sparkles size={13} /> LLM_PIPELINE[OPTIMIZED]
         </div>
         <div className="hero-code hero-code-bottom">RAG_RETRIEVAL score: 0.92</div>
-        <img src="/photo/decorative/code-card.png" alt="" className="hero-code-card" />
+        <img src="/photo/decorative/code-card.webp" alt="" className="hero-code-card" loading="lazy" decoding="async" />
         <div className="hero-character-frame">
           <img
             src={heroAssetPath}
             alt="Portrait of Abhinav Kesarwani"
             className="hero-character"
+            width={1402}
+            height={1122}
+            // React 18 only passes this attribute through in lower case.
+            {...{ fetchpriority: "high" }}
           />
         </div>
       </div>
 
-      <div className="hero-metrics" aria-label="Key profile metrics">
+      <div role="group" className="hero-metrics" aria-label="Key profile metrics">
         {metricItems.map((item) => (
           <article key={item.label} className="hero-metric-card card-foundation card-small">
             <p className="metric-value">{item.value}</p>

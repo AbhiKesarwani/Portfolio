@@ -40,13 +40,13 @@ export function ResearchSection() {
           </span>
         </div>
 
-        <div className="research-topics" aria-label="Research topics">
+        <div role="group" className="research-topics" aria-label="Research topics">
           {researchData.topics.map((topic) => (
             <span key={topic}>{topic}</span>
           ))}
         </div>
 
-        <div className="research-focus-grid" aria-label="Research focus areas">
+        <div role="group" className="research-focus-grid" aria-label="Research focus areas">
           {researchData.focusAreas.map((area) => (
             <article key={area} className="research-focus-item">
               <h4>Research Focus</h4>

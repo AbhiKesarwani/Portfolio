@@ -7,7 +7,7 @@ import { ProjectResourceLinks } from "../ui/ProjectResourceLinks";
 function ProjectVisual({ path, title }: { path: string; title: string }) {
   return (
     <figure className="project-visual" aria-label={`${title} preview`}>
-      <img src={path} alt={`${title} project preview`} className="project-image" loading="eager" />
+      <img src={path} alt={`${title} project preview`} className="project-image" loading="lazy" decoding="async" />
     </figure>
   );
 }

@@ -67,5 +67,5 @@ export function useTypewriter({
     prefersReducedMotion,
   ]);
 
-  return { text, isDeleting: phase === "deleting", prefersReducedMotion };
+  return { text, prefersReducedMotion };
 }

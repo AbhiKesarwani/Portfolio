@@ -21,7 +21,7 @@ export function AchievementsSection() {
 
       <div className="achievements-carousel reveal-on-scroll">
         <div className="achievements-carousel-shell">
-          <div className="achievements-grid" aria-label="Recognition cards">
+          <div role="group" className="achievements-grid" aria-label="Recognition cards">
             {achievements.map((item, index) => (
               <article key={`${item.title}-${item.detail}`} className="achievement-card card-foundation card-standard reveal-on-scroll">
                 <div className="achievement-icon" aria-hidden="true">

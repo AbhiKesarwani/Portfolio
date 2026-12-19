@@ -103,11 +103,11 @@ export function ContactDock() {
   }, []);
 
   return (
-    <div className={isHidden ? "contact-dock is-hidden" : "contact-dock"} aria-label="Quick social contact links">
+    <nav className={isHidden ? "contact-dock is-hidden" : "contact-dock"} aria-label="Quick social contact links">
       {socialLinks.map((link) => (
         <ContactDockLink key={link.label} label={link.label} href={link.href} />
       ))}
-    </div>
+    </nav>
   );
 }
 

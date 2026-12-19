@@ -10,7 +10,8 @@ const USER_INPUT_EVENTS = ["wheel", "touchstart", "mousedown", "keydown", "hashc
  */
 export function useScrollToHash() {
   useEffect(() => {
-    const target = document.getElementById(window.location.hash.slice(1));
+    const id = window.location.hash.slice(1);
+    const target = id ? document.getElementById(id) : null;
     const content = target?.closest("main");
     if (!target?.matches("section") || !content) {
       return;

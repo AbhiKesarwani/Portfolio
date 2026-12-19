@@ -13,7 +13,7 @@ type SocialLinksProps = {
 
 export function SocialLinks({ compact = false }: SocialLinksProps) {
   return (
-    <div className={compact ? "social-links compact" : "social-links"} aria-label="Social links">
+    <div role="group" className={compact ? "social-links compact" : "social-links"} aria-label="Social links">
       {socialLinks.map((link) => {
         const Icon = iconMap[link.label];
         return (

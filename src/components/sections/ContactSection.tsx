@@ -38,11 +38,11 @@ export function ContactSection() {
           </a>
         </div>
 
-        <div className="contact-links" aria-label="Direct contact links">
+        <div role="group" className="contact-links" aria-label="Direct contact links">
           {contactLinks.map((item) => {
             const Icon = item.icon;
             return (
-              <a key={item.label} href={item.href} target={item.label === "Email" ? undefined : "_blank"} rel={item.label === "Email" ? undefined : "noreferrer"} className="contact-link" aria-label={item.label}>
+              <a key={item.label} href={item.href} target={item.label === "Email" ? undefined : "_blank"} rel={item.label === "Email" ? undefined : "noreferrer"} className="contact-link">
                 <span className="contact-link-icon" aria-hidden="true">
                   <Icon size={14} />
                 </span>

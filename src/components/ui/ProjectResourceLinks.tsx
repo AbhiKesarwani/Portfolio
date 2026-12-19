@@ -15,7 +15,7 @@ type ProjectResourceLinksProps = {
 
 export function ProjectResourceLinks({ project, children }: ProjectResourceLinksProps) {
   return (
-    <div className="project-resource-links" aria-label={`${project.title} links`}>
+    <div role="group" className="project-resource-links" aria-label={`${project.title} links`}>
       {resources.map(({ key, label, icon: Icon, className }) => {
         const href = project.links[key];
         return href ? (

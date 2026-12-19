@@ -5,6 +5,8 @@ import { MobileNav } from "./MobileNav";
 import { TopNav } from "./TopNav";
 import { ContactDock } from "./ContactDock";
 import { GlobalBackground } from "./GlobalBackground";
+import { AvailabilityIndicator } from "./AvailabilityIndicator";
+import { OpportunityPopup } from "./OpportunityPopup";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 import { useCursorGlow } from "../../hooks/useCursorGlow";
 import { useScrollToHash } from "../../hooks/useScrollToHash";
@@ -128,6 +130,9 @@ export function AppShell() {
       <div className="shell-layout">
         <MainContainer resumeHref={resumeHref} />
       </div>
+
+      <AvailabilityIndicator />
+      <OpportunityPopup />
     </div>
   );
 }

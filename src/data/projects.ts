@@ -46,7 +46,7 @@ export const projects: Project[] = [
       "125 manually verified questions and 15+ evaluation metrics",
       "Seven ablation configurations for hybrid retrieval",
     ],
-    visualPath: "/photo/projects/securedocai-banner.svg",
+    visualPath: "/photo/projects/securedocai-banner.webp",
     links: { github: "https://github.com/ajiteshchanna/SecureDocSLMAI" },
     featured: true,
     details: {
@@ -97,7 +97,7 @@ export const projects: Project[] = [
       "Follow-up questions based on the job description and your answers",
       "Friendly, standard or strict interviewer styles",
     ],
-    visualPath: "/photo/projects/interview-coach-banner.svg",
+    visualPath: "/photo/projects/interview-coach-banner.webp",
     links: {
       demo: "https://lnkd.in/p/dtSfvYjg",
       github: "https://github.com/AbhiKesarwani/AI_Interview_Coach",
@@ -143,7 +143,7 @@ export const projects: Project[] = [
       "Inline comments with severity levels on GitHub",
       "Learns recurring patterns from merged pull requests",
     ],
-    visualPath: "/photo/projects/code-reviewer-banner.svg",
+    visualPath: "/photo/projects/code-reviewer-banner.webp",
     links: { github: "https://github.com/AbhiKesarwani/AI_Reviewer" },
     featured: true,
     details: {
@@ -190,7 +190,7 @@ export const projects: Project[] = [
       "Image-quality and unfamiliar-input checks",
       "Downloadable decision-support report",
     ],
-    visualPath: "/photo/projects/thyrolens-banner.svg",
+    visualPath: "/photo/projects/thyrolens-banner.webp",
     links: {
       demo: "https://lnkd.in/p/dW44Bghg",
       github: "https://github.com/ajiteshchanna/ThyroLensAI",
@@ -251,7 +251,7 @@ export const projects: Project[] = [
       "Image upload and server-camera inference routes",
       "Docker and GitHub Actions setup for EC2 and ECR",
     ],
-    visualPath: "/photo/projects/waste-detection-banner.svg",
+    visualPath: "/photo/projects/waste-detection-banner.webp",
     links: { github: "https://github.com/AbhiKesarwani/Waste_Detection_System" },
     details: {
       overview:
@@ -295,7 +295,7 @@ export const projects: Project[] = [
       "Holiday and break-aware scheduling",
       "Public student and faculty timetable views",
     ],
-    visualPath: "/photo/projects/timetable-generator-banner.svg",
+    visualPath: "/photo/projects/timetable-generator-banner.webp",
     links: {
       liveDemo: "https://timetable-generator-genetic-algorit.vercel.app/",
       demo: "https://lnkd.in/p/dEKfjW37",

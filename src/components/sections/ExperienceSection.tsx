@@ -44,13 +44,13 @@ const experienceItems: ExperienceItem[] = [
 export function ExperienceSection() {
   return (
     <section id="experience" className="experience-section" aria-label="Experience section">
-      <img src="/photo/backgrounds/experience-circuit.png" alt="" className="experience-circuit-bg" />
+      <img src="/photo/backgrounds/experience-circuit.webp" alt="" className="experience-circuit-bg" loading="lazy" decoding="async" />
       <div className="section-head reveal-on-scroll">
         <p className="section-kicker">Experience</p>
         <h2>Industry Experience</h2>
       </div>
 
-      <div className="experience-timeline" aria-label="Experience timeline">
+      <div role="group" className="experience-timeline" aria-label="Experience timeline">
         {experienceItems.map((item) => (
           <article key={`${item.company}-${item.period}`} className="timeline-item reveal-on-scroll">
             <span className="timeline-dot" aria-hidden="true" />
@@ -58,7 +58,7 @@ export function ExperienceSection() {
               <header>
                 <div className="timeline-card-heading">
                   <span className="timeline-logo-badge">
-                    <img src={item.logo} alt={item.logoAlt} className="timeline-logo" />
+                    <img src={item.logo} alt={item.logoAlt} className="timeline-logo" loading="lazy" />
                   </span>
                   <div>
                     <h3>{item.role}</h3>
@@ -79,7 +79,7 @@ export function ExperienceSection() {
                 </span>
               </div>
 
-              <div className="timeline-metrics" aria-label={`${item.company} key metrics`}>
+              <div role="group" className="timeline-metrics" aria-label={`${item.company} key metrics`}>
                 {item.metrics.map((metric) => (
                   <span key={metric}>{metric}</span>
                 ))}
