@@ -10,14 +10,32 @@ A single-page, responsive React application with these sections:
 
 Hero · Experience · Projects · Research · Skills · Achievements · Leadership · Certifications · Contact
 
-Seven projects are shown in a carousel. Each card has a short description, an image and links; **Read More** opens a dialog with the problem, technical solution, features, technology stack, results, limitations and attribution.
+## Featured projects
+
+1. **SecureDocAI** — offline, privacy-preserving RAG for document question answering
+2. **AI Interview Coach** — voice-based interview practice
+3. **AI-Powered Code Review** — automated pull-request review
+4. **ThyroLens AI**
+5. **Computer Vision Waste Detection**
+6. **AI-Powered Academic Timetable Generator**
+7. **Campus Event & Club Resource Management System**
+
+Projects are shown in a carousel. Each card has a short description, an image and links; **Read More** opens a dialog with the problem, technical solution, features, technology stack, results, limitations and attribution.
+
+## Features
+
+- **Responsive layout:** fluid layouts for phones, tablets, laptops and large desktops, checked in Chromium and Firefox.
+- **Opportunity popup:** a dialog with **Let's Connect** and **Download Resume** actions, shown once per session (see [Availability configuration](#availability-configuration)).
+- **Images:** WebP for photographs and banners; SVG for logos and the brand mark.
+- **SEO:** page title and description, canonical URL, Open Graph and Twitter tags, JSON-LD `Person` data, `robots.txt` and `sitemap.xml`.
+- **Accessibility:** semantic landmarks, a skip link, keyboard-operable controls with visible focus, native `<dialog>` modals that trap focus and return it on close, and reduced-motion support. This is not a formal accessibility audit and the site is not claimed to be WCAG compliant.
 
 ## Technology stack
 
 - React 18 and TypeScript
 - Vite 7
 - Plain CSS with design tokens
-- Lucide React
+- Lucide React (icons)
 
 ## Local development
 
@@ -35,6 +53,23 @@ npm run dev
 ```bash
 npm run build     # type-check, then build into dist/
 npm run preview   # serve the built site locally
+```
+
+## Repository structure
+
+```text
+├── index.html            Page metadata, structured data, fonts
+├── public/               Served as-is
+│   ├── brand/            Monogram / favicon
+│   ├── photo/            Hero, project banners, logos, social preview
+│   ├── resume/           Resume PDF
+│   ├── robots.txt
+│   └── sitemap.xml
+└── src/
+    ├── components/       layout/, sections/, ui/
+    ├── data/             projects, navigation, availability
+    ├── hooks/            scroll, typing, parallax and popup behaviour
+    └── styles/           global.css, tokens.css
 ```
 
 ## Project data
