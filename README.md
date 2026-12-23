@@ -4,8 +4,6 @@ Personal portfolio of **Abhinav Kesarwani**, an AI & Data Science undergraduate 
 
 **Live site:** [www.abhinavkesarwani.live](https://www.abhinavkesarwani.live/)
 
-![Desktop hero](qa-screens/desktop-hero.jpg)
-
 ## Overview
 
 A single-page, responsive React application with these sections:
@@ -85,12 +83,6 @@ The site is hosted on Vercel with no `vercel.json`; the standard Vite preset app
 - Output directory: `dist`
 
 If the Vercel project is connected to this repository, pushing to the production branch deploys it. Production URL, canonical link, sitemap and social metadata use `https://www.abhinavkesarwani.live/`.
-
-## Screenshots
-
-| Projects | Project details | Mobile |
-|---|---|---|
-| ![Projects](qa-screens/desktop-projects.jpg) | ![Project details](qa-screens/desktop-project-details.jpg) | ![Mobile hero](qa-screens/mobile-hero.jpg) |
 
 ## Connect
 
