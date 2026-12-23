@@ -19,7 +19,7 @@ Seven projects are shown in a carousel. Each card has a short description, an im
 - React 18 and TypeScript
 - Vite 7
 - Plain CSS with design tokens
-- Lucide React and React Icons
+- Lucide React
 
 ## Local development
 
@@ -67,13 +67,13 @@ export const availability = {
   joining: "Available to join immediately",
   message: "…",
   action: { label: "Get in Touch", href: "#contact" },
-  popup: { heading: "…", description: "…", roles: ["…"], connectLabel: "…", dismissLabel: "…" },
+  popup: { heading: "…", description: "…", roles: ["…"], connectLabel: "…", resumeLabel: "…" },
 };
 ```
 
 `enabled: false` removes the hero badge, the footer line, the floating tab (shown from 1024px wide) and the popup.
 
-The popup opens once per browsing session, 5 seconds after the page loads, and waits while the visitor is scrolling, typing or has a dialog or menu open. Delete the `opportunity-popup-seen` key from `sessionStorage` to see it again.
+The popup opens once per browsing session, 1.5 seconds after the app mounts, and waits while the visitor is scrolling, typing or has a dialog or menu open. Delete the `opportunity-popup-seen` key from `sessionStorage` to see it again.
 
 The page description in `index.html` also mentions immediate availability and must be updated separately.
 

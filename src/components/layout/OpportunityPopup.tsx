@@ -1,6 +1,7 @@
-import { ArrowRight, Briefcase, X } from "lucide-react";
+import { ArrowRight, Briefcase, Download, X } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { availability } from "../../data/availability";
+import { expectedResumePath, resumeDownloadName } from "../../data/navigation";
 import { useOpportunityPrompt } from "../../hooks/useOpportunityPrompt";
 
 // Matches the popup-out animation in global.css.
@@ -151,9 +152,16 @@ export function OpportunityPopup() {
           >
             {popup.connectLabel} <ArrowRight size={14} aria-hidden="true" />
           </a>
-          <button type="button" className="btn btn-secondary" onClick={() => close()}>
-            {popup.dismissLabel}
-          </button>
+          {/* Same file and download name as the hero and navbar buttons. */}
+          <a
+            href={expectedResumePath}
+            download={resumeDownloadName}
+            className="btn btn-secondary"
+            aria-label="Download resume PDF"
+            onClick={() => close()}
+          >
+            {popup.resumeLabel} <Download size={16} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </dialog>

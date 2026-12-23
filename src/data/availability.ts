@@ -14,6 +14,6 @@ export const availability = {
       "Currently seeking full-time opportunities where I can build intelligent systems and solve meaningful engineering challenges.",
     roles: ["Generative AI", "LLM Engineering", "Machine Learning", "Software Engineering"],
     connectLabel: "Let's Connect",
-    dismissLabel: "Continue Exploring",
+    resumeLabel: "Download Resume",
   },
 };

@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 
 const SEEN_KEY = "opportunity-popup-seen";
-const DELAY_MS = 5000;
+// Counted from when the app mounts, so slow images and fonts never hold it back.
+const DELAY_MS = 1500;
 // The visitor must have been still for this long before the popup may appear.
 const IDLE_MS = 1500;
 const RETRY_MS = 500;
@@ -37,7 +38,7 @@ export function useOpportunityPrompt(enabled: boolean) {
     }
 
     let timer = 0;
-    let lastInput = 0;
+    let lastInput = Number.NEGATIVE_INFINITY;
     let pointerHeld = false;
 
     const onInput = (event: Event) => {
@@ -54,7 +55,6 @@ export function useOpportunityPrompt(enabled: boolean) {
 
     const stop = () => {
       window.clearTimeout(timer);
-      window.removeEventListener("load", start);
       window.removeEventListener("pointercancel", onRelease);
       window.removeEventListener("touchend", onRelease);
       INPUT_EVENTS.forEach((name) => window.removeEventListener(name, onInput, true));
@@ -76,19 +76,11 @@ export function useOpportunityPrompt(enabled: boolean) {
       setOpen(true);
     };
 
-    function start() {
-      timer = window.setTimeout(tryOpen, DELAY_MS);
-    }
-
     // Capture phase, so scrolling inside the carousel counts too.
     INPUT_EVENTS.forEach((name) => window.addEventListener(name, onInput, { capture: true, passive: true }));
     window.addEventListener("pointercancel", onRelease);
     window.addEventListener("touchend", onRelease);
-    if (document.readyState === "complete") {
-      start();
-    } else {
-      window.addEventListener("load", start);
-    }
+    timer = window.setTimeout(tryOpen, DELAY_MS);
 
     return stop;
   }, [enabled]);
