@@ -1,4 +1,4 @@
-import { ExternalLink, Github, PlayCircle } from "lucide-react";
+import { ExternalLink, Github, Lock, PlayCircle } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Project } from "../../data/projects";
 
@@ -24,6 +24,11 @@ export function ProjectResourceLinks({ project, children }: ProjectResourceLinks
           </a>
         ) : null;
       })}
+      {project.sourceNote ? (
+        <span className="project-source-note">
+          <Lock size={11} aria-hidden="true" /> {project.sourceNote}
+        </span>
+      ) : null}
       {children}
     </div>
   );

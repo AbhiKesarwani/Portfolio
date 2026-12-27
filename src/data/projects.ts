@@ -22,6 +22,7 @@ export type ProjectDetails = {
     text: string;
     links: { label: string; href: string }[];
   };
+  gallery?: { src: string; alt: string; caption: string }[];
 };
 
 export type Project = {
@@ -33,9 +34,78 @@ export type Project = {
   links: ProjectLinks;
   details: ProjectDetails;
   featured?: boolean;
+  /** Shown instead of a GitHub button when the source is not public. */
+  sourceNote?: string;
 };
 
 export const projects: Project[] = [
+  {
+    title: "ReturnGuard — AI-Powered Refund Management",
+    description:
+      "A governed multi-agent AI system for reviewing e-commerce return and refund requests. It evaluates customer evidence, return policies and risk signals, routes uncertain cases to human reviewers, and provides traceable decisions through a dedicated review dashboard.",
+    technologies: ["Next.js", "FastAPI", "LangGraph", "PostgreSQL", "Qdrant", "Open Policy Agent"],
+    highlights: [
+      "Multi-agent return review grounded in the return policy with RAG",
+      "Human-in-the-loop decisions with configurable automation levels and a kill switch",
+      "Audit logging and traceable decisions",
+    ],
+    visualPath: "/photo/projects/returnguard-banner.webp",
+    links: {},
+    sourceNote: "Source code currently private",
+    details: {
+      overview:
+        "A governed AI system for e-commerce returns and refunds that combines AI-assisted assessment with human oversight. Agents review each request and propose an outcome, while administrators set how much the system may do on its own.",
+      problem:
+        "Reviewing a return means checking the order, the return policy, the photo and the customer's history. Doing it all by hand is slow, and letting a model act unchecked risks refunds being issued wrongly.",
+      solution:
+        "A LangGraph pipeline of specialised agents assesses each request and retrieves the current return policy from a vector store. A policy gate built on Open Policy Agent decides what may happen automatically, and every action is written to an audit log.",
+      workflow: [
+        "A customer submits a return with a reason and a photo",
+        "Agents check data quality, policy eligibility, the photo and behaviour signals, retrieving policy text with RAG",
+        "A decision agent proposes approve, deny or escalate, and a critic step can force human review",
+        "The governance gate applies the automation level and kill switch; a denial always needs a human to confirm",
+        "Reviewers act from a dashboard showing the evidence, each agent's reasoning and a live trace",
+      ],
+      features: [
+        "Policy-grounded assessment using RAG over a versioned return policy",
+        "Multi-agent review workflow with a critic step",
+        "Customer, reviewer and administrator workflows",
+        "Human-in-the-loop decisions; the AI never denies a return on its own",
+        "Return tracking and a reviewer dashboard",
+        "Configurable governance with four automation levels",
+        "Kill switch that sends every case to a human",
+        "Audit logging and decision traceability",
+      ],
+      stack: [
+        { label: "Frontend", items: ["Next.js", "React", "TypeScript", "Auth.js"] },
+        { label: "Backend", items: ["FastAPI", "SQLAlchemy", "LangGraph", "arq worker"] },
+        { label: "Data and infrastructure", items: ["PostgreSQL", "Redis", "Qdrant", "MinIO", "Docker Compose"] },
+        { label: "Governance and observability", items: ["Keycloak", "Open Policy Agent", "Langfuse", "Bifrost LLM gateway", "HashiCorp Vault"] },
+        { label: "AI models", items: ["Groq and OpenRouter free models", "Local embeddings", "scikit-learn risk model"] },
+      ],
+      resultsNote: "Status: local prototype, operational with limitations. The source code is currently private.",
+      results: [
+        "A complete multi-agent run was verified in shadow mode, where the case was escalated to a human",
+        "Automated approval has not been verified end to end",
+        "Refunds are simulated state changes; no real money moves",
+        "Continued AI processing depends on available model quotas",
+        "Runs locally with Docker Compose; it is not deployed or production-ready",
+        "Developed with the assistance of an external tutorial, with later changes made afterwards",
+      ],
+      gallery: [
+        {
+          src: "/photo/projects/returnguard-case-detail.webp",
+          alt: "ReturnGuard reviewer case view showing the case summary, return photo, retrieved policy sections and agent reasoning",
+          caption: "Reviewer case view: evidence, retrieved policy and agent reasoning",
+        },
+        {
+          src: "/photo/projects/returnguard-governance.webp",
+          alt: "ReturnGuard administrator governance page with the automation level, kill switch and thresholds",
+          caption: "Administrator governance: automation level, kill switch and thresholds",
+        },
+      ],
+    },
+  },
   {
     title: "SecureDocAI",
     description:

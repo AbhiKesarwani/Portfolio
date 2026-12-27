@@ -63,7 +63,7 @@ export function AvailabilityIndicator() {
       </button>
 
       <div id="availability-panel" className="availability-panel" hidden={!expanded}>
-        <p className="availability-title">{availability.title}</p>
+        <p className="availability-title">{availability.status}</p>
         <p className="availability-message">{availability.message}</p>
         <a href={availability.action.href} className="btn btn-primary" onClick={() => setExpanded(false)}>
           {availability.action.label} <ArrowRight size={14} aria-hidden="true" />

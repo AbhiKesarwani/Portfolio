@@ -12,15 +12,16 @@ Hero · Experience · Projects · Research · Skills · Achievements · Leadersh
 
 ## Featured projects
 
-1. **SecureDocAI** — offline, privacy-preserving RAG for document question answering
-2. **AI Interview Coach** — voice-based interview practice
-3. **AI-Powered Code Review** — automated pull-request review
-4. **ThyroLens AI**
-5. **Computer Vision Waste Detection**
-6. **AI-Powered Academic Timetable Generator**
-7. **Campus Event & Club Resource Management System**
+1. **ReturnGuard — AI-Powered Refund Management** — governed multi-agent review of e-commerce returns (source code currently private; the card shows a note instead of a GitHub link)
+2. **SecureDocAI** — offline, privacy-preserving RAG for document question answering
+3. **AI Interview Coach** — voice-based interview practice
+4. **AI-Powered Code Review** — automated pull-request review
+5. **ThyroLens AI**
+6. **Computer Vision Waste Detection**
+7. **AI-Powered Academic Timetable Generator**
+8. **Campus Event & Club Resource Management System**
 
-Projects are shown in a carousel. Each card has a short description, an image and links; **Read More** opens a dialog with the problem, technical solution, features, technology stack, results, limitations and attribution.
+Projects are shown in a carousel. Each card has a short description, an image and links (or a note where the source is private); **Read More** opens a dialog with the problem, technical solution, features, technology stack, results, limitations and attribution.
 
 ## Features
 
@@ -82,6 +83,8 @@ All project content is in [`src/data/projects.ts`](src/data/projects.ts). The ar
 | `links.github`, `links.demo`, `links.liveDemo` | Buttons on the card and in the dialog; omit a link to hide its button |
 | `details` | The Read More dialog |
 | `details.resultsNote`, `details.attribution` | Optional caveats and third-party attribution |
+| `sourceNote` | Replaces the GitHub button when the source is private |
+| `details.gallery` | Optional screenshots shown in the dialog |
 | `technologies`, `highlights` | Kept as reference data; not currently displayed |
 
 To add a project, append an object to the array and put its image in `public/photo/projects/` (16:9).
@@ -96,19 +99,18 @@ Navigation items, social links and the resume path are in [`src/data/navigation.
 export const availability = {
   enabled: true,
   shortLabel: "Open to Work",
-  title: "Open to Full-Time Opportunities",
-  joining: "Available to join immediately",
-  message: "…",
+  status: "Available from January 2027",
+  message: "Seeking full-time roles or internship opportunities with the potential for a Pre-Placement Offer (PPO).",
   action: { label: "Get in Touch", href: "#contact" },
-  popup: { heading: "…", description: "…", roles: ["…"], connectLabel: "…", resumeLabel: "…" },
+  popup: { heading: "…", roles: ["…"], connectLabel: "…", resumeLabel: "…" },
 };
 ```
 
-`enabled: false` removes the hero badge, the footer line, the floating tab (shown from 1024px wide) and the popup.
+`status` and `message` appear in the floating "Open to Work" tab (shown from 1024px wide) and the popup. `enabled: false` removes both.
 
 The popup opens once per browsing session, 1.5 seconds after the app mounts, and waits while the visitor is scrolling, typing or has a dialog or menu open. Delete the `opportunity-popup-seen` key from `sessionStorage` to see it again.
 
-The page description in `index.html` also mentions immediate availability and must be updated separately.
+The page description, Open Graph and structured data in `index.html` also mention availability and must be updated separately.
 
 ## Deployment
 

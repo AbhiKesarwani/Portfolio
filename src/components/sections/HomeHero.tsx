@@ -1,9 +1,9 @@
 import { BriefcaseBusiness, Download, Github, GraduationCap, Linkedin, Mail, MapPin, Sparkles } from "lucide-react";
 import { socialLinks, resumeDownloadName } from "../../data/navigation";
+import { projects } from "../../data/projects";
 import { PrimaryLinkButton, SecondaryLinkButton } from "../ui/Button";
 import { useMouseParallax } from "../../hooks/useMouseParallax";
 import { useTypewriter } from "../../hooks/useTypewriter";
-import { availability } from "../../data/availability";
 
 type HomeHeroProps = {
   resumeHref: string | null;
@@ -15,10 +15,10 @@ const heroKickerPhrases = ["HELLO, I'M"];
 
 const metricItems = [
   { value: "8.91/10", label: "CGPA" },
-  { value: "2+", label: "Internships" },
-  { value: "5+", label: "Major Projects" },
-  { value: "1", label: "Research Paper" },
-  { value: "3+", label: "Achievements" },
+  { value: "2", label: "Internships" },
+  { value: String(projects.length), label: "Major Projects" },
+  { value: "1", label: "Accepted Research Paper" },
+  { value: "3rd Rank", label: "HCL GUVI Scholarship" },
 ];
 
 const profileItems = [
@@ -34,15 +34,6 @@ export function HomeHero({ resumeHref }: HomeHeroProps) {
   return (
     <section id="home" className="home-hero" aria-label="Home hero">
       <div className="hero-left">
-        {availability.enabled ? (
-          <div className="availability-intro">
-            <p className="availability-badge">
-              <span className="availability-dot" aria-hidden="true" />
-              {availability.title}
-            </p>
-            <p className="availability-joining">{availability.joining}</p>
-          </div>
-        ) : null}
         <p className="hero-kicker">
           <span className="hero-kicker-text">{kickerText}</span>
           {!prefersReducedMotion ? <span className="hero-kicker-cursor" aria-hidden="true" /> : null}

@@ -1170,7 +1170,7 @@ a {
   min-height: 94px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start; /* keeps values aligned when a label wraps */
 }
 
 .metric-value {
@@ -1916,6 +1916,39 @@ a {
   letter-spacing: 0.02em;
   text-decoration: none;
   transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.project-source-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.project-modal-gallery {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.project-modal-gallery figure {
+  margin: 0;
+}
+
+.project-modal-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.project-modal-gallery figcaption {
+  margin-top: var(--space-2);
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .project-resource-links a.project-link-primary {
@@ -2785,13 +2818,6 @@ a {
   padding-top: 12px;
 }
 
-.footer-status {
-  margin: 0;
-  color: #b6e7d1;
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
 
 .footer-copy {
   margin: 0;
@@ -3832,36 +3858,8 @@ a {
 }
 
 /* ---- Availability ---- */
-.availability-intro {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px var(--space-3);
-  margin-bottom: var(--space-3);
-}
 
-.availability-joining {
-  margin: 0;
-  color: var(--green-bright);
-  font-size: 12.5px;
-  font-weight: 600;
-}
 
-.availability-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 6px 14px 6px 12px;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  background: rgba(7, 17, 11, 0.7);
-  box-shadow: 0 0 18px var(--glow-green);
-  color: var(--text-primary);
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1.4;
-}
 
 .availability-dot {
   position: relative;

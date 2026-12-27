@@ -130,10 +130,10 @@ export function OpportunityPopup() {
         <span className="opportunity-popup-icon" aria-hidden="true">
           <Briefcase size={24} />
         </span>
-        <p className="opportunity-popup-status">{availability.joining}</p>
+        <p className="opportunity-popup-status">{availability.status}</p>
         <h2 id="opportunity-popup-title">{popup.heading}</h2>
         <p id="opportunity-popup-description" className="opportunity-popup-description">
-          {popup.description}
+          {availability.message}
         </p>
         <ul className="opportunity-popup-roles" aria-label="Areas of interest">
           {popup.roles.map((role) => (

@@ -1,4 +1,3 @@
-import { availability } from "../../data/availability";
 import { navItems } from "../../data/navigation";
 
 export function FooterSection() {
@@ -27,7 +26,6 @@ export function FooterSection() {
         </div>
 
         <div className="footer-meta">
-          {availability.enabled ? <p className="footer-status">{availability.joining}</p> : null}
           <p className="footer-copy">© 2026 Abhinav Kesarwani. All rights reserved.</p>
         </div>
       </div>
