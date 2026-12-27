@@ -84,7 +84,6 @@ All project content is in [`src/data/projects.ts`](src/data/projects.ts). The ar
 | `details` | The Read More dialog |
 | `details.resultsNote`, `details.attribution` | Optional caveats and third-party attribution |
 | `sourceNote` | Replaces the GitHub button when the source is private |
-| `details.gallery` | Optional screenshots shown in the dialog |
 | `technologies`, `highlights` | Kept as reference data; not currently displayed |
 
 To add a project, append an object to the array and put its image in `public/photo/projects/` (16:9).

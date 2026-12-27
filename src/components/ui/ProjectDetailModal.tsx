@@ -147,18 +147,6 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
               </div>
             </Block>
           ) : null}
-          {details.gallery ? (
-            <Block title="Screenshots">
-              <div className="project-modal-gallery">
-                {details.gallery.map((image) => (
-                  <figure key={image.src}>
-                    <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
-                    <figcaption>{image.caption}</figcaption>
-                  </figure>
-                ))}
-              </div>
-            </Block>
-          ) : null}
           <Block title="Project resources">
             <ProjectResourceLinks project={project} />
           </Block>

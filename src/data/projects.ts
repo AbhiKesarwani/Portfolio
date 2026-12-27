@@ -22,7 +22,6 @@ export type ProjectDetails = {
     text: string;
     links: { label: string; href: string }[];
   };
-  gallery?: { src: string; alt: string; caption: string }[];
 };
 
 export type Project = {
@@ -91,18 +90,6 @@ export const projects: Project[] = [
         "Continued AI processing depends on available model quotas",
         "Runs locally with Docker Compose; it is not deployed or production-ready",
         "Developed with the assistance of an external tutorial, with later changes made afterwards",
-      ],
-      gallery: [
-        {
-          src: "/photo/projects/returnguard-case-detail.webp",
-          alt: "ReturnGuard reviewer case view showing the case summary, return photo, retrieved policy sections and agent reasoning",
-          caption: "Reviewer case view: evidence, retrieved policy and agent reasoning",
-        },
-        {
-          src: "/photo/projects/returnguard-governance.webp",
-          alt: "ReturnGuard administrator governance page with the automation level, kill switch and thresholds",
-          caption: "Administrator governance: automation level, kill switch and thresholds",
-        },
       ],
     },
   },

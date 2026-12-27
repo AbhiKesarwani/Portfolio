@@ -16,7 +16,7 @@ const heroKickerPhrases = ["HELLO, I'M"];
 const metricItems = [
   { value: "8.91/10", label: "CGPA" },
   { value: "2", label: "Internships" },
-  { value: String(projects.length), label: "Major Projects" },
+  { value: String(projects.length), label: "Projects" },
   { value: "1", label: "Accepted Research Paper" },
   { value: "3rd Rank", label: "HCL GUVI Scholarship" },
 ];
