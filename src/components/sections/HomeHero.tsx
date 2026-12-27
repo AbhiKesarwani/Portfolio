@@ -68,7 +68,7 @@ export function HomeHero({ resumeHref }: HomeHeroProps) {
             Explore My Work
           </PrimaryLinkButton>
           <SecondaryLinkButton
-            href={resumeHref ?? "/resume/Resume4thYear.pdf"}
+            href={resumeHref ?? "/resume/Abhinav_Resume.pdf"}
             download={resumeDownloadName}
             ariaLabel="Download resume PDF"
           >

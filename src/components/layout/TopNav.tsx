@@ -120,7 +120,7 @@ export function TopNav({ activeHref, resumeHref, brandAsset }: TopNavProps) {
 
         <div className="top-nav-actions">
           <PrimaryLinkButton
-            href={resumeHref ?? "/resume/Resume4thYear.pdf"}
+            href={resumeHref ?? "/resume/Abhinav_Resume.pdf"}
             download={resumeDownloadName}
             className="top-nav-resume"
             ariaLabel="Download resume PDF"

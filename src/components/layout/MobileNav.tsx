@@ -138,7 +138,7 @@ export function MobileNav({ open, activeHref, resumeHref, onOpen, onClose }: Mob
         <div className="mobile-drawer-footer">
           <SocialLinks compact />
           <PrimaryLinkButton
-            href={resumeHref ?? "/resume/Resume4thYear.pdf"}
+            href={resumeHref ?? "/resume/Abhinav_Resume.pdf"}
             download={resumeDownloadName}
             ariaLabel="Download resume PDF"
           >

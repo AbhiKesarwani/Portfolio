@@ -45,5 +45,5 @@ export const socialLinks: SocialLink[] = [
   },
 ];
 
-export const expectedResumePath = "/resume/Resume4thYear.pdf";
-export const resumeDownloadName = "Resume4thYear.pdf";
+export const expectedResumePath = "/resume/Abhinav_Resume.pdf";
+export const resumeDownloadName = "Abhinav_Resume.pdf";

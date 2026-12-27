@@ -88,7 +88,7 @@ All project content is in [`src/data/projects.ts`](src/data/projects.ts). The ar
 
 To add a project, append an object to the array and put its image in `public/photo/projects/` (16:9).
 
-Navigation items, social links and the resume path are in [`src/data/navigation.ts`](src/data/navigation.ts). The resume served by the site is `public/resume/Resume4thYear.pdf`.
+Navigation items, social links and the resume path are in [`src/data/navigation.ts`](src/data/navigation.ts). The resume served by the site is `public/resume/Abhinav_Resume.pdf`.
 
 ## Availability configuration
 
